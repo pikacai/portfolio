@@ -86,11 +86,13 @@
   .strip-head span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .strip::-webkit-scrollbar{display:none}
-  .strip .card{position:relative;flex:0 0 76%;max-width:340px;scroll-snap-align:center;border-radius:18px;overflow:hidden;
-    aspect-ratio:4/5;background:var(--bg-2);border:1px solid var(--line)}
-  .strip .card img{height:100%;object-fit:cover}
-  .strip .card .meta{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:2;
-    background:linear-gradient(180deg,transparent,rgba(6,7,9,.8))}
+  /* filmstrip: every card has the same height and keeps the photo's own shape (no cropping) */
+  .strip .card{position:relative;flex:0 0 auto;height:clamp(220px,52vw,440px);aspect-ratio:var(--r,3/2);max-width:88vw;
+    scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);padding:0;color:inherit;cursor:zoom-in}
+  .strip .card img{width:100%;height:100%;object-fit:contain;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+  @media(hover:hover){.strip .card:hover img{transform:scale(1.04)}}
+  .strip .card .meta{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;z-index:2;text-align:left;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
   .strip .card .meta .t{font-family:var(--display);font-style:italic;font-size:19px}
   .strip .card .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0a0b0d;background:var(--accent);padding:4px 9px;border-radius:30px}
 
@@ -107,19 +109,36 @@
     color:var(--ink-soft);background:none;border:1px solid var(--line);border-radius:60px;padding:9px 17px;transition:.25s}
   .filters button.active{background:var(--accent);color:#0a0b0d;border-color:var(--accent)}
 
-  .gal{display:grid;grid-template-columns:1fr;gap:14px;padding:22px 20px 0;max-width:1100px;margin:0 auto}
-  @media(min-width:640px){.gal{grid-template-columns:1fr 1fr}}
-  @media(min-width:980px){.gal{grid-template-columns:1fr 1fr 1fr}}
-  .frame{position:relative;border-radius:16px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);
-    opacity:0;transform:translateY(34px) scale(.99);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  /* Gallery: horizontals together in equal 3:2 frames, verticals together in equal 2:3 frames.
+     Frames are black and photos are never cropped — anything that doesn't fill the frame gets black bars. */
+  .gal{display:grid;max-width:1100px;margin:0 auto;padding:0 20px}
+  .gal-h{grid-template-columns:1fr;gap:34px 22px;padding-top:30px}
+  @media(min-width:700px){.gal-h{grid-template-columns:1fr 1fr}.gal-h .frame.wide{grid-column:1/-1}}
+  .band{max-width:1100px;margin:70px auto 0;padding:0 20px}
+  .band.hide{display:none}
+  .band .gal{padding:0;grid-template-columns:1fr 1fr;gap:30px 14px}
+  @media(min-width:900px){.band .gal{grid-template-columns:repeat(3,1fr);gap:34px 22px}}
+  .vnote{grid-column:1/-1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 0 6px;border-top:1px solid var(--line);padding-top:18px}
+  @media(min-width:900px){.vnote{grid-column:auto;border-top:none;padding:0 10px 58px 0}}
+  .vnote .no{font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+  .vnote h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:.95}
+  .vnote h3 em{font-style:italic;color:var(--accent)}
+  .vnote p{color:var(--ink-soft);font-size:14px;max-width:26ch}
+
+  .frame{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;
+    opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
   .frame.in{opacity:1;transform:none}
-  .frame img{width:100%;object-fit:cover}
-  .frame:active{transform:scale(.985)}
-  .frame .grad{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 46%,rgba(6,7,9,.72))}
-  .frame .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0a0b0d;background:var(--accent);padding:4px 9px;border-radius:30px}
-  .frame .no{position:absolute;top:12px;right:14px;z-index:2;font-family:var(--display);font-size:13px;color:#fff;mix-blend-mode:difference}
-  .frame .cap{position:absolute;left:14px;bottom:13px;z-index:2;font-family:var(--display);font-style:italic;font-size:18px}
   .frame.hide{display:none}
+  .frame .pic{display:block;position:relative;aspect-ratio:3/2;background:#000;border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.9);outline:1px solid var(--line);outline-offset:-1px}
+  .band .frame .pic{aspect-ratio:2/3}
+  .frame .pic img{width:100%;height:100%;object-fit:contain;transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+  @media(hover:hover){.frame:hover .pic img{transform:scale(1.035)}.frame:hover .meta .t{color:var(--accent)}}
+  .frame:active .pic{transform:scale(.99)}
+  .frame .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 2px 0}
+  .frame .meta .t{font-family:var(--display);font-style:italic;font-size:19px;transition:color .3s}
+  .frame .meta .n{font-style:normal;font-size:13px;color:var(--accent);margin-right:10px}
+  .frame .meta .c{flex:0 0 auto;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- SERVICES ---------- */
   #services{margin-top:30px;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -156,7 +175,7 @@
   footer span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- LIGHTBOX (swipeable) ---------- */
-  .lb{position:fixed;inset:0;z-index:80;background:rgba(5,6,8,.96);backdrop-filter:blur(6px);
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.97);backdrop-filter:blur(6px);
     display:none;flex-direction:column;touch-action:pan-y}
   .lb.open{display:flex}
   .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0)) 20px 12px;z-index:2}
@@ -165,7 +184,7 @@
   .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
   .lb-track{display:flex;width:100%;height:100%;transition:transform .4s cubic-bezier(.16,1,.3,1)}
   .lb-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:0 14px}
-  .lb-slide img{max-width:100%;max-height:78svh;width:auto;border-radius:10px;border:1px solid rgba(237,234,226,.16)}
+  .lb-slide img{max-width:100%;max-height:80svh;width:auto;border-radius:6px}
   .lb-cap{text-align:center;font-family:var(--display);font-style:italic;color:var(--ink);font-size:16px;padding:14px 20px calc(20px + var(--safe-b))}
   .lb-cap .tg{font-style:normal;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
   .lb-arrows{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -225,7 +244,16 @@
     <button data-f="guest">Guest</button>
     <button data-f="pitch">Pitch</button>
   </div>
-  <div class="gal" id="gal"></div>
+  <div class="gal gal-h" id="galH"></div>
+  <div class="band" id="band">
+    <div class="gal" id="galV">
+      <div class="vnote">
+        <span class="no">Portraits</span>
+        <h3>Up <em>close.</em></h3>
+        <p>Faces, focus, and the quiet in-between moments of the night.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- SERVICES -->
@@ -285,13 +313,14 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   requestAnimationFrame(()=>document.body.classList.add('loaded'));
 
-  /* ---- PHOTOS (edit filenames/titles here) ---- */
+  /* ---- PHOTOS (edit filenames/titles here) ----
+     Add  v:true  to a vertical (portrait) photo so it goes in the Portraits group. */
   const PHOTOS = [
     { src:"photographer/work-1.jpg",  cat:"social", title:"Founder Draft" },
-    { src:"photographer/work-2.jpg",  cat:"guest",  title:"At the desk" },
+    { src:"photographer/work-2.jpg",  cat:"guest",  title:"At the desk", v:true },
     { src:"photographer/work-4.jpg",  cat:"pitch",  title:"Meet the judges" },
     { src:"photographer/work-7.jpg",  cat:"social", title:"The afterparty" },
-    { src:"photographer/work-8.jpg",  cat:"pitch",  title:"The talk" },
+    { src:"photographer/work-8.jpg",  cat:"pitch",  title:"The talk", v:true },
     { src:"photographer/work-3.jpg",  cat:"guest",  title:"The founders" },
     { src:"photographer/work-5.jpg",  cat:"social", title:"The celebration" },
     { src:"photographer/work-11.jpg", cat:"pitch",  title:"Leadership panel" },
@@ -301,6 +330,8 @@
     { src:"photographer/work-12.jpg", cat:"social", title:"Caught laughing" },
     { src:"photographer/work-13.jpg", cat:"guest",  title:"Networking" },
   ];
+  /* display order: horizontals first, then verticals (the lightbox follows this order too) */
+  const LIST = [...PHOTOS.filter(p=>!p.v), ...PHOTOS.filter(p=>p.v)];
 
   function placeholder(){
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgb(22,25,30)"/><stop offset="1" stop-color="rgb(12,13,16)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="rgb(95,98,92)" font-family="serif" font-style="italic" font-size="32" text-anchor="middle" dominant-baseline="middle">your photo</text></svg>`;
@@ -320,9 +351,9 @@
   /* featured strip = first 5 */
   const strip=document.getElementById('strip');
   PHOTOS.slice(0,5).forEach((p,i)=>{
-    const idx=PHOTOS.indexOf(p);
+    const idx=LIST.indexOf(p);
     const c=document.createElement('button');
-    c.className='card'; c.setAttribute('aria-label',p.title);
+    c.className='card'; c.setAttribute('aria-label',p.title); c.style.setProperty('--r',p.v?'2/3':'3/2');
     c.innerHTML=`<span class="tag">${p.cat}</span><img loading="lazy" alt="${p.title}"><div class="meta"><div class="t">${p.title}</div></div>`;
     const img=c.querySelector('img'); img.src=p.src; img.onerror=()=>img.src=FB;
     c.addEventListener('click',()=>openLb(idx));
@@ -330,15 +361,22 @@
   });
 
   /* gallery */
-  const gal=document.getElementById('gal');
-  PHOTOS.forEach((p,i)=>{
+  const galH=document.getElementById('galH'), galV=document.getElementById('galV'), band=document.getElementById('band');
+  LIST.forEach((p,i)=>{
     const f=document.createElement('button');
-    f.className='frame'; f.dataset.cat=p.cat; f.setAttribute('aria-label',p.title);
-    f.innerHTML=`<span class="grad"></span><span class="tag">${p.cat}</span><span class="no">${String(i+1).padStart(2,'0')}</span><span class="cap">${p.title}</span><img loading="lazy" alt="${p.title} — ${p.cat}">`;
+    f.type='button'; f.className='frame'; f.dataset.cat=p.cat; f.setAttribute('aria-label',p.title);
+    f.innerHTML=`<span class="pic"><img loading="lazy" alt="${p.title} — ${p.cat}"></span><span class="meta"><span class="t"><span class="n">${String(i+1).padStart(2,'0')}</span>${p.title}</span><span class="c">${p.cat}</span></span>`;
     const img=f.querySelector('img'); img.src=p.src; img.onerror=()=>img.src=FB;
     f.addEventListener('click',()=>openLb(i));
-    gal.appendChild(f);
+    (p.v?galV:galH).appendChild(f);
   });
+  /* keep rows even: with an odd number of horizontals, the first one becomes a full-width cover */
+  function layout(){
+    const vis=[...galH.querySelectorAll('.frame:not(.hide)')];
+    vis.forEach((f,k)=>f.classList.toggle('wide',k===0&&vis.length%2===1));
+    band.classList.toggle('hide',!galV.querySelector('.frame:not(.hide)'));
+  }
+  layout();
 
   /* filters */
   document.getElementById('filters').addEventListener('click',e=>{
@@ -347,6 +385,7 @@
     e.target.classList.add('active');
     const f=e.target.dataset.f;
     document.querySelectorAll('.frame').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.cat!==f));
+    layout();
   });
 
   /* services accordion */
@@ -371,17 +410,17 @@
         cap=document.getElementById('lbCap'),count=document.getElementById('lbCount');
   let cur=0, built=false;
   function build(){
-    track.innerHTML=PHOTOS.map(p=>`<div class="lb-slide"><img alt="${p.title}" src="${p.src}" onerror="this.src='${FB}'"></div>`).join('');
+    track.innerHTML=LIST.map(p=>`<div class="lb-slide"><img alt="${p.title}" src="${p.src}" onerror="this.src='${FB}'"></div>`).join('');
     built=true;
   }
   function render(){
     track.style.transform=`translateX(${-cur*100}%)`;
-    cap.innerHTML=`<span class="tg">${PHOTOS[cur].cat}</span>${PHOTOS[cur].title}`;
-    count.textContent=`${String(cur+1).padStart(2,'0')} / ${String(PHOTOS.length).padStart(2,'0')}`;
+    cap.innerHTML=`<span class="tg">${LIST[cur].cat}</span>${LIST[cur].title}`;
+    count.textContent=`${String(cur+1).padStart(2,'0')} / ${String(LIST.length).padStart(2,'0')}`;
   }
   function openLb(i){if(!built)build();cur=i;render();lb.classList.add('open');document.body.style.overflow='hidden';}
   function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
-  function go(d){cur=(cur+d+PHOTOS.length)%PHOTOS.length;render();}
+  function go(d){cur=(cur+d+LIST.length)%LIST.length;render();}
   document.getElementById('lbX').addEventListener('click',closeLb);
   document.getElementById('lbPrev').addEventListener('click',()=>go(-1));
   document.getElementById('lbNext').addEventListener('click',()=>go(1));
