@@ -5,7 +5,6 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import BoldText from "../utilities/BoldText";
 import { Timeline } from "../ui/timeline";
 import Reveal from "../fx/Reveal";
-import AnimatedCounter from "../fx/AnimatedCounter";
 import PhotoCard from "./PhotoCard";
 
 import vangogh from "../../assets/about/vangogh.png";
@@ -25,23 +24,6 @@ import fdny from "../../assets/about/fdny.jpg";
 import photographer from "../../assets/about/photographer.png";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const ACCENTS = ["#2F6BFF", "#FF6B5C", "#FFC93C", "#19C37D", "#38BDF8", "#8B5CF6"];
-
-const stats = [
-  { to: 45000, suffix: "+", label: "associates connected at MetLife" },
-  { to: 300000, suffix: "+", label: "users I design for today" },
-  { to: 2, suffix: "", label: "iOS courses I taught & led" },
-  { to: 1, suffix: " 🏆", label: "AR capstone competition won" },
-];
-
-const funFacts = [
-  { emoji: "🎨", title: "Aspiring Van Gogh", desc: "Visual art has been my thing since day one." },
-  { emoji: "🩺", title: "Recovering pre-med", desc: "Started in medicine before pixels won me over." },
-  { emoji: "🏕️", title: "Camp counselor", desc: "Spent a summer with the NY State DEC outdoors." },
-  { emoji: "📱", title: "iOS instructor", desc: "Launched UB's first CodePath iOS course." },
-  { emoji: "🎓", title: "Cornell HCI", desc: "Information Science, focused on human-computer interaction." },
-  { emoji: "🤝", title: "Community builder", desc: "Hosting events & making yearbooks to bring people together." },
-];
 
 function About_() {
   const data = [
@@ -265,62 +247,6 @@ function About_() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </motion.div>
-        </div>
-      </section>
-
-      {/* ===================== STATS ===================== */}
-      <section className="relative z-10 px-6 py-10">
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-5 sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 20, rotate: i % 2 ? 1.5 : -1.5 }}
-              whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1.5 : -1.5 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 4) * 0.06, ease }}
-              whileHover={{ rotate: 0, y: -6 }}
-              className="rounded-2xl border-2 border-ink p-5 text-center shadow-[5px_5px_0_#15140F]"
-              style={{ background: `${ACCENTS[i % ACCENTS.length]}22` }}
-            >
-              <AnimatedCounter
-                to={s.to}
-                suffix={s.suffix}
-                className="font-play-display block text-3xl font-extrabold text-ink sm:text-4xl"
-              />
-              <p className="mt-2 text-sm font-medium text-ink/70">{s.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===================== FUN FACTS ===================== */}
-      <section className="relative z-10 px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <Reveal className="mb-10 text-center">
-            <h2 className="font-play-display text-4xl font-extrabold text-ink sm:text-5xl">
-              A few fun facts
-            </h2>
-            <p className="mt-2 text-ink/70">Hover around — I don&apos;t bite.</p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {funFacts.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 24, rotate: i % 2 ? 1.4 : -1.4 }}
-                whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1.4 : -1.4 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: (i % 3) * 0.06, ease }}
-                whileHover={{ rotate: 0, y: -8 }}
-                className="group flex h-full flex-col gap-2 rounded-2xl border-2 border-ink p-6 shadow-[5px_5px_0_#15140F]"
-                style={{ background: `${ACCENTS[i % ACCENTS.length]}1f` }}
-              >
-                <span className="pika-wiggle text-4xl">{f.emoji}</span>
-                <h3 className="font-play-display mt-1 text-lg font-extrabold text-ink">{f.title}</h3>
-                <p className="text-sm leading-relaxed text-ink/70">{f.desc}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 

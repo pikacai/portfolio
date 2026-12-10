@@ -8,7 +8,7 @@ const BLUE = "#1763E5";
 
 const testimonials = [
   {
-    name: "Capt. Marcus Bell",
+    name: "Captain A.",
     role: "Station Officer",
     img: "https://randomuser.me/api/portraits/men/32.jpg",
     quote:
@@ -20,27 +20,6 @@ const testimonials = [
     img: "https://randomuser.me/api/portraits/men/45.jpg",
     quote:
       "This system makes my job easier. I no longer have to rely on paper logs or memory. Checking in and out equipment is fast, clear, and stress-free during high-pressure situations.",
-  },
-  {
-    name: "Lt. Andre Foster",
-    role: "Station Officer",
-    img: "https://randomuser.me/api/portraits/men/52.jpg",
-    quote:
-      "Before EquipGo, accountability was a constant challenge. Now, every item has a clear history. It's helped us improve responsibility and reduce missing-equipment incidents significantly.",
-  },
-  {
-    name: "Priya Nair",
-    role: "EMT",
-    img: "https://randomuser.me/api/portraits/women/68.jpg",
-    quote:
-      "I really like how simple EquipGo is to use. Even during a hectic shift, I can quickly update my gear status without slowing down response time. It just works.",
-  },
-  {
-    name: "Capt. Sofia Greco",
-    role: "Station Officer",
-    img: "https://randomuser.me/api/portraits/women/44.jpg",
-    quote:
-      "EquipGo gives me real-time visibility across the station. It has improved coordination between crews and made audits and inspections much smoother than before.",
   },
 ];
 
