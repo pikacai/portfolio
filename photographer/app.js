@@ -36,7 +36,7 @@ const S = {
     k: 'events',
     p: [
       ['12', 1.4995, 'Two founders and a very tall trophy'],
-      ['16', 1.4995, 'A big laugh by the window'],
+      ['11', 1.4995, 'The front row, all smiles'],
       ['10', 1.4995, 'Arms up, all together'],
       ['19', 0.6669, 'The trophy gets a kiss'],
       ['17', 1.4995, 'Three people, one trophy'],
@@ -63,12 +63,12 @@ const S = {
     l: 'The US Open on a screen, watched from between the jackets.',
     k: 'events',
     p: [
-      ['06', 1.4995, 'Writing by a small gold lamp'],
+      ['16', 1.5009, 'The group on the stairs'],
       ['14', 1.4995, 'Watching the match'],
       ['07', 1.4995, 'A smile in the leather chair'],
       ['10', 1.4995, 'Between the jackets'],
       ['13', 0.6669, 'Waiting in an armchair'],
-      ['16', 1.4995, 'The group on the stairs'],
+      ['06', 1.4995, 'Writing by a small gold lamp'],
     ],
   },
   roots: {
@@ -133,12 +133,12 @@ const S = {
     l: 'A morning panel with one question: can we patent AI?',
     k: 'events',
     p: [
-      ['08', 1.4995, 'Coffee and a big laugh'],
+      ['14', 1.4995, 'The whole panel, on stage'],
       ['06', 1.4995, 'Sharing a joke'],
-      ['05', 1.4995, 'Hello, nice to meet you'],
-      ['17', 0.6669, 'A pink dress in the crowd'],
       ['16', 1.4995, 'A thumbs up from the back'],
-      ['18', 1.4995, 'Talking by the window'],
+      ['17', 0.6669, 'A pink dress in the crowd'],
+      ['05', 1.4995, 'Hello, nice to meet you'],
+      ['08', 1.4995, 'Coffee and a big laugh'],
     ],
   },
   velric: {
