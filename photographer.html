@@ -1,442 +1,2810 @@
-<!--
-  ============================================================
-  PIKA — NYC Event Photography  ·  Mobile-first edition
-  ------------------------------------------------------------
-  Photos are ALWAYS in full color (no hover needed). Tap any
-  photo to open the swipeable lightbox.
-  Images live beside this file: work-1.jpg … work-13.jpg, hero.jpg
-  Edit the PHOTOS array near the bottom to change order/titles.
-  ============================================================
--->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#0a0b0d" />
-<title>PIKA — NYC Event Photography</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0b0d; --bg-2:#101216;
-    --ink:#edeae2; --ink-soft:#a8a79e; --muted:#6f6f6a;
-    --line:rgba(237,234,226,.12);
-    --accent:#d6f24c;
-    --display:"Bodoni Moda", Georgia, serif;
-    --body:"Hanken Grotesk", system-ui, sans-serif;
-    --safe-b:env(safe-area-inset-bottom,0px);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  img{display:block;width:100%}
-  /* film grain */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
-  ::selection{background:var(--accent);color:#0a0b0d}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  img{filter:saturate(1.06) contrast(1.03)}
-
-  /* ---------- TOP BAR ---------- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
-      padding:16px 20px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
-  nav.scrolled{background:rgba(10,11,13,.7);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line);padding:11px 20px}
-  .brand{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:.45em;padding-left:.45em}
-  .nav-right{display:flex;align-items:center;gap:16px}
-  .navlink{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);transition:color .25s}
-  .navlink:hover{color:var(--accent)}
-  @media(max-width:480px){.navlink{display:none}}
-  .book{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#0a0b0d;background:var(--accent);
-    padding:9px 15px;border-radius:60px}
-
-  /* ---------- HERO (dark editorial — original) ---------- */
-  header.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 50px}
-  .hero-kicker{display:flex;gap:12px;align-items:center;margin-bottom:26px}
-  .hero-kicker .bar{width:50px;height:1px;background:var(--accent)}
-  .hero-kicker .blink{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:blink 2.2s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:end}
-  h1.title{font-family:var(--display);font-weight:400;line-height:.88;letter-spacing:-.015em;font-size:clamp(58px,15vw,150px)}
-  h1.title .row{display:block;overflow:hidden}
-  h1.title .row b{display:block;font-weight:400;transform:translateY(108%);will-change:transform}
-  h1.title em{font-style:italic;color:var(--accent);text-shadow:0 0 38px rgba(214,242,76,.35)}
-  .loaded h1.title .row b{transform:none;transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
-  .loaded h1.title .row:nth-child(2) b{transition-delay:.12s}
-  .loaded h1.title .row:nth-child(3) b{transition-delay:.24s}
-  .hero-side{max-width:230px;text-align:right;padding-bottom:14px;opacity:0;transform:translateY(20px)}
-  .loaded .hero-side{opacity:1;transform:none;transition:.9s .6s cubic-bezier(.16,1,.3,1)}
-  .hero-side p{color:var(--ink-soft);font-size:14px;margin-bottom:18px}
-  /* profile photo: original 1414x2048 proportions + warm film grade */
-  .hero-thumb{width:100%;aspect-ratio:1414/2048;background-size:cover;background-position:center;border:1px solid var(--line);border-radius:4px;
-    filter:sepia(.18) saturate(1.15) contrast(1.08) brightness(.95) hue-rotate(-6deg);box-shadow:inset 0 0 70px rgba(0,0,0,.45)}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-side{display:none}}
-  /* marquee */
-  .marquee{margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;opacity:0}
-  .loaded .marquee{opacity:1;transition:opacity .8s 1s}
-  .marquee .track{display:inline-block;animation:mscroll 26s linear infinite;font-family:var(--display);font-style:italic;font-size:19px;color:var(--ink-soft)}
-  .marquee .track span{margin:0 22px}
-  .marquee .track span::after{content:"·";margin-left:44px;color:var(--accent);font-style:normal}
-  @keyframes mscroll{to{transform:translateX(-50%)}}
-
-  /* ---------- FEATURED SNAP STRIP ---------- */
-  .strip-head{display:flex;justify-content:space-between;align-items:baseline;padding:54px 20px 16px;max-width:1100px;margin:0 auto}
-  .strip-head h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:24px}
-  .strip-head span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  /* filmstrip: every card has the same height and keeps the photo's own shape (no cropping) */
-  .strip .card{position:relative;flex:0 0 auto;height:clamp(220px,52vw,440px);aspect-ratio:var(--r,3/2);max-width:88vw;
-    scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);padding:0;color:inherit;cursor:zoom-in}
-  .strip .card img{width:100%;height:100%;object-fit:contain;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-  @media(hover:hover){.strip .card:hover img{transform:scale(1.04)}}
-  .strip .card .meta{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;z-index:2;text-align:left;
-    background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
-  .strip .card .meta .t{font-family:var(--display);font-style:italic;font-size:19px}
-  .strip .card .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#0a0b0d;background:var(--accent);padding:4px 9px;border-radius:30px}
-
-  /* ---------- GALLERY ---------- */
-  section{position:relative;z-index:2}
-  .sec-head{padding:64px 20px 22px;max-width:1100px;margin:0 auto}
-  .sec-head .no{font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:10px}
-  .sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,64px);line-height:.96;letter-spacing:-.01em}
-  .sec-head h2 em{font-style:italic;color:var(--accent)}
-
-  .filters{display:flex;gap:8px;overflow-x:auto;padding:0 20px 6px;max-width:1100px;margin:0 auto;scrollbar-width:none}
-  .filters::-webkit-scrollbar{display:none}
-  .filters button{flex:0 0 auto;font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
-    color:var(--ink-soft);background:none;border:1px solid var(--line);border-radius:60px;padding:9px 17px;transition:.25s}
-  .filters button.active{background:var(--accent);color:#0a0b0d;border-color:var(--accent)}
-
-  /* Gallery: horizontals together in equal 3:2 frames, verticals together in equal 2:3 frames.
-     Frames are black and photos are never cropped — anything that doesn't fill the frame gets black bars. */
-  .gal{display:grid;max-width:1100px;margin:0 auto;padding:0 20px}
-  .gal-h{grid-template-columns:1fr;gap:34px 22px;padding-top:30px}
-  @media(min-width:700px){.gal-h{grid-template-columns:1fr 1fr}.gal-h .frame.wide{grid-column:1/-1}}
-  .band{max-width:1100px;margin:70px auto 0;padding:0 20px}
-  .band.hide{display:none}
-  .band .gal{padding:0;grid-template-columns:1fr 1fr;gap:30px 14px}
-  @media(min-width:900px){.band .gal{grid-template-columns:repeat(3,1fr);gap:34px 22px}}
-  .vnote{grid-column:1/-1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 0 6px;border-top:1px solid var(--line);padding-top:18px}
-  @media(min-width:900px){.vnote{grid-column:auto;border-top:none;padding:0 10px 58px 0}}
-  .vnote .no{font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted)}
-  .vnote h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:.95}
-  .vnote h3 em{font-style:italic;color:var(--accent)}
-  .vnote p{color:var(--ink-soft);font-size:14px;max-width:26ch}
-
-  .frame{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;
-    opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
-  .frame.in{opacity:1;transform:none}
-  .frame.hide{display:none}
-  .frame .pic{display:block;position:relative;aspect-ratio:3/2;background:#000;border-radius:14px;overflow:hidden;
-    box-shadow:0 24px 60px -28px rgba(0,0,0,.9);outline:1px solid var(--line);outline-offset:-1px}
-  .band .frame .pic{aspect-ratio:2/3}
-  .frame .pic img{width:100%;height:100%;object-fit:contain;transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
-  @media(hover:hover){.frame:hover .pic img{transform:scale(1.035)}.frame:hover .meta .t{color:var(--accent)}}
-  .frame:active .pic{transform:scale(.99)}
-  .frame .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 2px 0}
-  .frame .meta .t{font-family:var(--display);font-style:italic;font-size:19px;transition:color .3s}
-  .frame .meta .n{font-style:normal;font-size:13px;color:var(--accent);margin-right:10px}
-  .frame .meta .c{flex:0 0 auto;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-
-  /* ---------- SERVICES ---------- */
-  #services{margin-top:30px;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .svc{border-top:1px solid var(--line);padding:24px 20px;max-width:1100px;margin:0 auto}
-  .svc:first-child{border-top:none}
-  .svc-top{display:flex;align-items:baseline;gap:14px}
-  .svc-top .idx{font-family:var(--display);font-size:14px;color:var(--accent)}
-  .svc-top .name{font-family:var(--display);font-weight:400;font-size:clamp(26px,7vw,40px);line-height:1;flex:1}
-  .svc-top .chev{color:var(--muted);transition:transform .4s;font-size:20px}
-  .svc.open .svc-top .chev{transform:rotate(45deg);color:var(--accent)}
-  .svc .price{font-family:var(--body);font-size:14px;letter-spacing:.02em;color:var(--ink-soft);margin-top:8px}
-  .svc .price b{color:var(--accent);font-weight:600}
-  .svc-note{max-width:1100px;margin:0 auto;padding:22px 20px 32px;border-top:1px solid var(--line);font-family:var(--body);font-size:14px;line-height:1.7;letter-spacing:.02em;color:var(--ink-soft)}
-  .svc-note b{color:var(--accent);font-weight:600}
-  .svc-body{max-height:0;overflow:hidden;opacity:0;transition:max-height .55s cubic-bezier(.16,1,.3,1),opacity .5s,margin .4s}
-  .svc.open .svc-body{max-height:320px;opacity:1;margin-top:16px}
-  .svc-body p{color:var(--ink-soft);font-size:15px;margin-bottom:14px}
-  .svc-body ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .svc-body li{display:flex;gap:12px;font-size:14px;border-bottom:1px dotted var(--line);padding-bottom:9px}
-  .svc-body li b{color:var(--accent);font-weight:600}
-
-  /* ---------- CONTACT ---------- */
-  #contact{padding:70px 20px calc(30px + var(--safe-b));max-width:1100px;margin:0 auto}
-  #contact h2{font-family:var(--display);font-weight:400;font-size:clamp(46px,14vw,90px);line-height:.92;letter-spacing:-.02em;margin:14px 0 40px}
-  #contact h2 em{font-style:italic;color:var(--accent)}
-  .crow{display:flex;flex-direction:column;gap:5px;padding:20px 0;border-top:1px solid var(--line)}
-  .crow:last-of-type{border-bottom:1px solid var(--line)}
-  .crow .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  .crow .v{font-family:var(--display);font-size:clamp(22px,6.5vw,34px);word-break:break-word}
-  .crow:active .v{color:var(--accent)}
-
-  footer{display:flex;flex-direction:column;gap:8px;text-align:center;padding:30px 20px calc(40px + var(--safe-b));border-top:1px solid var(--line)}
-  footer .big{font-family:var(--display);font-size:54px;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(237,234,226,.4)}
-  footer span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-
-  /* ---------- LIGHTBOX (swipeable) ---------- */
-  .lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.97);backdrop-filter:blur(6px);
-    display:none;flex-direction:column;touch-action:pan-y}
-  .lb.open{display:flex}
-  .lb-top{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0)) 20px 12px;z-index:2}
-  .lb-top .count{font-family:var(--display);font-size:14px;color:var(--ink-soft)}
-  .lb-top .x{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:40px}
-  .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-  .lb-track{display:flex;width:100%;height:100%;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-  .lb-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:0 14px}
-  .lb-slide img{max-width:100%;max-height:80svh;width:auto;border-radius:6px}
-  .lb-cap{text-align:center;font-family:var(--display);font-style:italic;color:var(--ink);font-size:16px;padding:14px 20px calc(20px + var(--safe-b))}
-  .lb-cap .tg{font-style:normal;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
-  .lb-arrows{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-  .lb-arrows button{pointer-events:auto;background:rgba(16,18,22,.6);border:1px solid var(--line);color:var(--ink);
-    width:42px;height:42px;border-radius:50%;font-size:18px;margin:0 10px;display:none}
-  @media(min-width:760px){.lb-arrows button{display:block}}
-
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.frame{opacity:1;transform:none}h1.title .row b{transform:none}}
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav id="nav">
-  <a class="brand" href="/">PIKA</a>
-  <div class="nav-right">
-    <a class="navlink" href="/">← Portfolio</a>
-    <a class="book" href="#contact">Book</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-kicker"><span class="blink"></span><span class="bar"></span><span class="eyebrow">Event Photography — New York City</span></div>
-    <div class="hero-grid">
-      <h1 class="title">
-        <span class="row"><b>New York,</b></span>
-        <span class="row"><b><em>as it</em></b></span>
-        <span class="row"><b>happens.</b></span>
-      </h1>
-      <aside class="hero-side">
-        <p>Social nights, guest portraits &amp; pitch-room moments — documented with intention, light, and the energy of the city after dark.</p>
-        <div class="hero-thumb" id="heroThumb"></div>
-      </aside>
-    </div>
-    <div class="marquee"><div class="track" id="track"></div></div>
-  </div>
-</header>
-
-<!-- FEATURED STRIP -->
-<div class="strip-head">
-  <h2>Featured</h2>
-  <span>Swipe →</span>
-</div>
-<div class="strip" id="strip"></div>
-
-<!-- PORTFOLIO -->
-<section id="work">
-  <div class="sec-head">
-    <span class="no">№ 01 — Selected work</span>
-    <h2>Moments, <em>kept</em></h2>
-  </div>
-  <div class="filters" id="filters">
-    <button class="active" data-f="all">All</button>
-    <button data-f="social">Social</button>
-    <button data-f="guest">Guest</button>
-    <button data-f="pitch">Pitch</button>
-  </div>
-  <div class="gal gal-h" id="galH"></div>
-  <div class="band" id="band">
-    <div class="gal" id="galV">
-      <div class="vnote">
-        <span class="no">Portraits</span>
-        <h3>Up <em>close.</em></h3>
-        <p>Faces, focus, and the quiet in-between moments of the night.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Pika, event and graduation photographer in New York</title>
+    <meta
+      name="description"
+      content="Event and graduation photos in New York. Pitch nights, hackathons, birthdays, couples and headshots, by the hour."
+    />
+    <!--SHARE-->
+    <link rel="canonical" href="https://pikacai.com/photographer.html" />
+    <meta property="og:title" content="Pika, event and graduation photographer in New York" />
+    <meta
+      property="og:description"
+      content="Pitch nights, hackathons, graduations, couples and headshots, by the hour."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pikacai.com/photographer.html" />
+    <meta property="og:image" content="https://pikacai.com/photographer/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="photographer/icon.svg" type="image/svg+xml" />
+    <!--/SHARE-->
+    <link rel="preload" href="photographer/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="photographer/style.css" />
+  </head>
+  <body>
+    <header class="hd" id="hd">
+      <div class="w">
+        <a class="tp mk" href="#top">Pika</a
+        ><a class="bp" href="./"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 12H5M11 5.500L4.500 12l6.500 6.500" /></svg
+          >Portfolio</a
+        >
+        <nav id="nv" aria-label="Main">
+          <a href="#events">Events</a><a href="#graduations">Graduations</a><a href="#people">People</a
+          ><a href="#video">Video</a><a href="#prices">Prices</a><button class="sm" id="sm"></button>
+        </nav>
+        <button class="sb" id="sb">
+          <svg
+            viewBox="0 0 28 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.600"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11v6h4.500l6 5V6l-6 5z" fill="currentColor" />
+            <path class="wv" d="M18.500 10.500a5 5 0 0 1 0 7M22 7a10 10 0 0 1 0 14" />
+            <path class="x" d="M19 11l6 6M25 11l-6 6" />
+          </svg></button
+        ><a class="bk" href="#prices"
+          >Book<span class="lg">&nbsp;a date</span
+          ><span class="n" id="hn" aria-label="photos circled"></span></a
+        ><button class="mn" id="mn" aria-expanded="false" aria-controls="nv">Menu</button>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="sec-head"><span class="no">№ 02 — What I offer</span><h2>Services &amp; <em>Packages</em></h2></div>
-  <div id="svcList">
-    <div class="svc open" data-svc>
-      <div class="svc-top"><span class="idx">01</span><span class="name">Photography</span><span class="chev">+</span></div>
-      <div class="price"><b>$200</b> first hour · <b>$150</b>/hr after</div>
-  
-    </div>
-    <div class="svc" data-svc>
-      <div class="svc-top"><span class="idx">02</span><span class="name">Photo &amp; Video</span><span class="chev">+</span></div>
-      <div class="price"><b>$250</b> first hour · <b>$180</b>/hr after</div>
-      <div class="svc-body">
-        <p>Everything in Photography, plus video coverage — ideal for recap reels, social clips, and highlights from the night.</p>
-        <ul>
-          <li><b>$250</b> First hour</li>
-          <li><b>$180</b> Each additional hour</li>
-          <li><b>—</b> Photos + edited video, highlights set</li>
-        </ul>
+    </header>
+    <section class="hero" id="top">
+      <div class="w hg">
+        <div>
+          <h1>I photograph events and graduations in New York</h1>
+          <p class="lead">
+            I’m Pika. I also photograph couples, birthdays and headshots, and I make short videos.
+          </p>
+          <div class="sd">
+            <a class="bt" href="#prices">See prices</a><a class="bt o" href="#events">See photos</a>
+          </div>
+        </div>
+        <div class="stk" id="stk" role="group" aria-label="A stack of my photos">
+          <div class="pn" data-i="6">
+            <img
+              src="photographer/columbia-sipa/03.webp"
+              srcset="photographer/columbia-sipa/03-s.webp 760w, photographer/columbia-sipa/03.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="A blue cap raised in front of the library"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">Columbia graduation</span>
+          </div>
+          <div class="pn" data-i="5">
+            <img
+              src="photographer/tennis/06.webp"
+              srcset="photographer/tennis/06-s.webp 760w, photographer/tennis/06.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="Writing by a small gold lamp"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">The Net Society</span>
+          </div>
+          <div class="pn" data-i="4">
+            <img
+              src="photographer/birthday/10.webp"
+              srcset="photographer/birthday/10-s.webp 760w, photographer/birthday/10.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="Three friends and a secret"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">A 27th birthday</span>
+          </div>
+          <div class="pn" data-i="3">
+            <img
+              src="photographer/worn/12.webp"
+              srcset="photographer/worn/12-s.webp 760w, photographer/worn/12.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="The red robe on the escalators"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">Worn Hacks</span>
+          </div>
+          <div class="pn" data-i="2">
+            <img
+              src="photographer/couple/14.webp"
+              srcset="photographer/couple/14-s.webp 760w, photographer/couple/14.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="A kiss at the carousel"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">A couple in Dumbo</span>
+          </div>
+          <div class="pn" data-i="1">
+            <img
+              src="photographer/nyu-stern/09.webp"
+              srcset="photographer/nyu-stern/09-s.webp 760w, photographer/nyu-stern/09.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="A cap held up under the arch"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">NYU graduation</span>
+          </div>
+          <div class="pn" data-i="0">
+            <img
+              src="photographer/draft/12.webp"
+              srcset="photographer/draft/12-s.webp 760w, photographer/draft/12.webp 1600w"
+              sizes="(max-width:899px) 100vw, 56vw"
+              width="1600"
+              height="1067"
+              alt="Two founders and a very tall trophy"
+              decoding="async"
+              draggable="false"
+            /><span class="tp mk">Founder Draft</span>
+          </div>
+          <button class="nx" id="nx">
+            Next photo<svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.200"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 4l8 8-8 8" />
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="svc-note">
-    <p><b>Minimum Booking:</b> 2 hours</p>
-    <p><b>Travel Fee:</b> $30–$120 for locations in NYC and NJ, depending on distance and travel time. For other locations, please message me for a custom quote.</p>
-  </div>
-</section>
+      <div class="w">
+        <div class="drs">
+          <a href="#events" style="--r: -1.2deg"
+            ><span class="pn"
+              ><img
+                src="photographer/velric/10.webp"
+                srcset="photographer/velric/10-s.webp 760w, photographer/velric/10.webp 1600w"
+                sizes="(max-width:899px) 50vw, 24vw"
+                width="1600"
+                height="1067"
+                alt="The selfie after the panel"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><span class="tp mk">Events</span></a
+          ><a href="#graduations" style="--r: 0.9deg"
+            ><span class="pn"
+              ><img
+                src="photographer/columbia-sipa/04.webp"
+                srcset="photographer/columbia-sipa/04-s.webp 760w, photographer/columbia-sipa/04.webp 1600w"
+                sizes="(max-width:899px) 50vw, 24vw"
+                width="1600"
+                height="1280"
+                alt="Resting on the library wall"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><span class="tp mk">Graduations</span></a
+          ><a href="#people" style="--r: -0.7deg"
+            ><span class="pn"
+              ><img
+                src="photographer/couple/18.webp"
+                srcset="photographer/couple/18-s.webp 760w, photographer/couple/18.webp 1600w"
+                sizes="(max-width:899px) 50vw, 24vw"
+                width="1600"
+                height="1067"
+                alt="A kiss on a bench, red light in front"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><span class="tp mk">People</span></a
+          ><a href="#video" style="--r: 1.1deg"
+            ><span class="pn"
+              ><img
+                src="photographer/mad/04.webp"
+                srcset="photographer/mad/04-s.webp 760w, photographer/mad/04.webp 1600w"
+                sizes="(max-width:899px) 50vw, 24vw"
+                width="1600"
+                height="1066"
+                alt="Madison Avenue"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><span class="tp mk">Video</span></a
+          >
+        </div>
+      </div>
+    </section>
+    <main>
+      <section class="sec" id="events">
+        <div class="w">
+          <h2>Events</h2>
+          <p class="lead">
+            <span class="dsk"><span id="mgs"></span> <button class="lk" id="mgt"></button></span
+            ><span class="mob">Tap a photo to see it full size.</span>
+          </p>
+          <nav class="jump" aria-label="Jump to an event">
+            <a href="#draft">Founder Draft</a><a href="#worn">Worn Hacks</a
+            ><a href="#tennis">The Net Society</a><a href="#roots">Roots Above</a
+            ><a href="#hired">Get Hired Hack</a><a href="#claude">Claude in Finance</a
+            ><a href="#fin">Agentic Finance Hack</a><a href="#rocket">Rocket Mixer</a
+            ><a href="#velric">Velric Hiring Summit</a><a href="#mad">Madison Avenue</a
+            ><a href="#seed">Co-Found or Go Solo?</a><a href="#roof">Rooftop Mixer</a
+            ><a href="#coffee">The World’s Borough Bookshop</a><a href="#pitch">Founder Pitch Night</a
+            ><a href="#cocktail">Cocktail Mixer</a><a href="#wednesday">Wednesday Mixer</a
+            ><a href="#summer">Summer Mixer</a>
+          </nav>
+          <section class="ev" id="draft" aria-label="Founder Draft">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">Founder Draft</h3>
+              <p><b>June 5, 2026</b>Philadelphia and New York founders pitch for one very tall trophy.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: -0.8deg" data-k="draft/12">
+                  <button class="o" aria-label="Open photo: Two founders and a very tall trophy">
+                    <img
+                      src="photographer/draft/12.webp"
+                      srcset="photographer/draft/12-s.webp 760w, photographer/draft/12.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Two founders and a very tall trophy"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="draft/12"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="draft/16"
+                      aria-label="Open photo: A big laugh by the window"
+                    >
+                      <img
+                        src="photographer/draft/16-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A big laugh by the window"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="draft/10"
+                      aria-label="Open photo: Arms up, all together"
+                    >
+                      <img
+                        src="photographer/draft/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Arms up, all together"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="draft/19"
+                      aria-label="Open photo: The trophy gets a kiss"
+                    >
+                      <img
+                        src="photographer/draft/19-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="The trophy gets a kiss"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="draft/17"
+                      aria-label="Open photo: Three people, one trophy"
+                    >
+                      <img
+                        src="photographer/draft/17-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three people, one trophy"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="draft/15"
+                      aria-label="Open photo: The whole group"
+                    >
+                      <img
+                        src="photographer/draft/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The whole group"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="worn" aria-label="Worn Hacks">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 0.9deg">Worn Hacks</h3>
+              <p><b>November 20, 2026</b>A hackathon for smart glasses. Somebody brought a red robe.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: 0.6deg" data-k="worn/12">
+                  <button class="o" aria-label="Open photo: The red robe on the escalators">
+                    <img
+                      src="photographer/worn/12.webp"
+                      srcset="photographer/worn/12-s.webp 760w, photographer/worn/12.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="The red robe on the escalators"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="worn/12"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="worn/04"
+                      aria-label="Open photo: The glasses made them laugh"
+                    >
+                      <img
+                        src="photographer/worn/04-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The glasses made them laugh"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="worn/07"
+                      aria-label="Open photo: Two thumbs up"
+                    >
+                      <img
+                        src="photographer/worn/07-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Two thumbs up"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="worn/14"
+                      aria-label="Open photo: They just won"
+                    >
+                      <img
+                        src="photographer/worn/14-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="They just won"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="worn/13"
+                      aria-label="Open photo: The team photo they wanted"
+                    >
+                      <img
+                        src="photographer/worn/13-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The team photo they wanted"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="worn/05"
+                      aria-label="Open photo: Trying the smart glasses"
+                    >
+                      <img
+                        src="photographer/worn/05-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Trying the smart glasses"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="tennis" aria-label="The Net Society">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -0.8deg">The Net Society</h3>
+              <p><b>September 1, 2026</b>The US Open on a screen, watched from between the jackets.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: -0.5deg" data-k="tennis/06">
+                  <button class="o" aria-label="Open photo: Writing by a small gold lamp">
+                    <img
+                      src="photographer/tennis/06.webp"
+                      srcset="photographer/tennis/06-s.webp 760w, photographer/tennis/06.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Writing by a small gold lamp"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="tennis/06"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="tennis/14"
+                      aria-label="Open photo: Watching the match"
+                    >
+                      <img
+                        src="photographer/tennis/14-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Watching the match"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="tennis/07"
+                      aria-label="Open photo: A smile in the leather chair"
+                    >
+                      <img
+                        src="photographer/tennis/07-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A smile in the leather chair"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="tennis/10"
+                      aria-label="Open photo: Between the jackets"
+                    >
+                      <img
+                        src="photographer/tennis/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Between the jackets"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="tennis/13"
+                      aria-label="Open photo: Waiting in an armchair"
+                    >
+                      <img
+                        src="photographer/tennis/13-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Waiting in an armchair"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="tennis/16"
+                      aria-label="Open photo: The group on the stairs"
+                    >
+                      <img
+                        src="photographer/tennis/16-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The group on the stairs"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="roots" aria-label="Roots Above">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 1.2deg">Roots Above</h3>
+              <p><b>August 12, 2026</b>A workshop on women’s health and hormones, at WTHN.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: 0.9deg" data-k="roots/04">
+                  <button class="o" aria-label="Open photo: A laugh in a red dress">
+                    <img
+                      src="photographer/roots/04.webp"
+                      srcset="photographer/roots/04-s.webp 760w, photographer/roots/04.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="A laugh in a red dress"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="roots/04"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="roots/07"
+                      aria-label="Open photo: Two people laughing by the wall"
+                    >
+                      <img
+                        src="photographer/roots/07-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two people laughing by the wall"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="roots/08"
+                      aria-label="Open photo: Listening, and smiling"
+                    >
+                      <img
+                        src="photographer/roots/08-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Listening, and smiling"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button class="fr" style="--a: 0.6669" data-k="roots/16" aria-label="Open photo: A hug">
+                      <img
+                        src="photographer/roots/16-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A hug"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="roots/06"
+                      aria-label="Open photo: Deep in a conversation"
+                    >
+                      <img
+                        src="photographer/roots/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Deep in a conversation"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="roots/15"
+                      aria-label="Open photo: Three in a row"
+                    >
+                      <img
+                        src="photographer/roots/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three in a row"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="hired" aria-label="Get Hired Hack">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">Get Hired Hack</h3>
+              <p><b>October 10, 2026</b>A full room, a lot of pizza and one very calm dog.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 65.8cqw; --r: -0.7deg" data-k="hired/10">
+                  <button class="o" aria-label="Open photo: Pizza for everyone, seen from above">
+                    <img
+                      src="photographer/hired/10.webp"
+                      srcset="photographer/hired/10-s.webp 760w, photographer/hired/10.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Pizza for everyone, seen from above"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="hired/10"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hired/02"
+                      aria-label="Open photo: Arms wide open"
+                    >
+                      <img
+                        src="photographer/hired/02-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Arms wide open"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hired/17"
+                      aria-label="Open photo: Three people, one joke"
+                    >
+                      <img
+                        src="photographer/hired/17-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three people, one joke"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hired/04"
+                      aria-label="Open photo: The calm dog"
+                    >
+                      <img
+                        src="photographer/hired/04-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The calm dog"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hired/19"
+                      aria-label="Open photo: The team photo"
+                    >
+                      <img
+                        src="photographer/hired/19-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The team photo"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="hired/03"
+                      aria-label="Open photo: A smile under a cap"
+                    >
+                      <img
+                        src="photographer/hired/03-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A smile under a cap"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="claude" aria-label="Claude in Finance">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 0.9deg">Claude in Finance</h3>
+              <p><b>September 13, 2026</b>A Claude Community New York meetup, in a bar that glows.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: 0.5deg" data-k="claude/10">
+                  <button class="o" aria-label="Open photo: Talking in the purple light">
+                    <img
+                      src="photographer/claude/10.webp"
+                      srcset="photographer/claude/10-s.webp 760w, photographer/claude/10.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Talking in the purple light"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="claude/10"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="claude/13"
+                      aria-label="Open photo: A big smile"
+                    >
+                      <img
+                        src="photographer/claude/13-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A big smile"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="claude/09"
+                      aria-label="Open photo: Listening closely"
+                    >
+                      <img
+                        src="photographer/claude/09-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Listening closely"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="claude/14"
+                      aria-label="Open photo: Two badges, two smiles"
+                    >
+                      <img
+                        src="photographer/claude/14-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Two badges, two smiles"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="claude/16"
+                      aria-label="Open photo: A smile in the dark"
+                    >
+                      <img
+                        src="photographer/claude/16-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A smile in the dark"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="claude/08"
+                      aria-label="Open photo: Two guests by the bar"
+                    >
+                      <img
+                        src="photographer/claude/08-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two guests by the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="fin" aria-label="Agentic Finance Hack">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -0.8deg">Agentic Finance Hack</h3>
+              <p><b>December 5, 2026</b>A hackathon for AI and money, in a loft in New York.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 65.8cqw; --r: -0.8deg" data-k="fin/03">
+                  <button class="o" aria-label="Open photo: The best laugh of the morning">
+                    <img
+                      src="photographer/fin/03.webp"
+                      srcset="photographer/fin/03-s.webp 760w, photographer/fin/03.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="The best laugh of the morning"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="fin/03"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="fin/01"
+                      aria-label="Open photo: Old friends at the door"
+                    >
+                      <img
+                        src="photographer/fin/01-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Old friends at the door"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="fin/06"
+                      aria-label="Open photo: Phones up, all at once"
+                    >
+                      <img
+                        src="photographer/fin/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Phones up, all at once"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="fin/09"
+                      aria-label="Open photo: Finger guns"
+                    >
+                      <img
+                        src="photographer/fin/09-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Finger guns"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="fin/10"
+                      aria-label="Open photo: Listening hard"
+                    >
+                      <img
+                        src="photographer/fin/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Listening hard"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="fin/15"
+                      aria-label="Open photo: One instant print"
+                    >
+                      <img
+                        src="photographer/fin/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="One instant print"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="rocket" aria-label="Rocket Mixer">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 1.2deg">Rocket Mixer</h3>
+              <p><b>July 9, 2026</b>A morning panel with one question: can we patent AI?</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: 0.6deg" data-k="rocket/08">
+                  <button class="o" aria-label="Open photo: Coffee and a big laugh">
+                    <img
+                      src="photographer/rocket/08.webp"
+                      srcset="photographer/rocket/08-s.webp 760w, photographer/rocket/08.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Coffee and a big laugh"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="rocket/08"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="rocket/06"
+                      aria-label="Open photo: Sharing a joke"
+                    >
+                      <img
+                        src="photographer/rocket/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Sharing a joke"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="rocket/05"
+                      aria-label="Open photo: Hello, nice to meet you"
+                    >
+                      <img
+                        src="photographer/rocket/05-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Hello, nice to meet you"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="rocket/17"
+                      aria-label="Open photo: A pink dress in the crowd"
+                    >
+                      <img
+                        src="photographer/rocket/17-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A pink dress in the crowd"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="rocket/16"
+                      aria-label="Open photo: A thumbs up from the back"
+                    >
+                      <img
+                        src="photographer/rocket/16-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A thumbs up from the back"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="rocket/18"
+                      aria-label="Open photo: Talking by the window"
+                    >
+                      <img
+                        src="photographer/rocket/18-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Talking by the window"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="velric" aria-label="Velric Hiring Summit">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">Velric Hiring Summit</h3>
+              <p><b>April 2, 2026</b>A panel on hiring and leadership, and the selfies after.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 67.678cqw; --r: -0.5deg" data-k="velric/10">
+                  <button class="o" aria-label="Open photo: The selfie after the panel">
+                    <img
+                      src="photographer/velric/10.webp"
+                      srcset="photographer/velric/10-s.webp 760w, photographer/velric/10.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="The selfie after the panel"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="velric/10"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="velric/03"
+                      aria-label="Open photo: Front row"
+                    >
+                      <img
+                        src="photographer/velric/03-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Front row"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="velric/15"
+                      aria-label="Open photo: A red beret"
+                    >
+                      <img
+                        src="photographer/velric/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A red beret"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="velric/16"
+                      aria-label="Open photo: Three suits, three smiles"
+                    >
+                      <img
+                        src="photographer/velric/16-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three suits, three smiles"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="velric/18"
+                      aria-label="Open photo: Pizza break"
+                    >
+                      <img
+                        src="photographer/velric/18-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Pizza break"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="velric/06"
+                      aria-label="Open photo: The panel"
+                    >
+                      <img
+                        src="photographer/velric/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The panel"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="mad" aria-label="Madison Avenue">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 0.9deg">Madison Avenue</h3>
+              <p><b>December 11, 2026</b>A media and advertising hackathon at Project Farmhouse.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 67.669cqw; --r: 0.9deg" data-k="mad/12">
+                  <button class="o" aria-label="Open photo: Front row">
+                    <img
+                      src="photographer/mad/12.webp"
+                      srcset="photographer/mad/12-s.webp 760w, photographer/mad/12.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Front row"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="mad/12"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.5009"
+                      data-k="mad/04"
+                      aria-label="Open photo: Madison Avenue"
+                    >
+                      <img
+                        src="photographer/mad/04-s.webp"
+                        width="1600"
+                        height="1066"
+                        alt="Madison Avenue"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="mad/05"
+                      aria-label="Open photo: Talking over laptops"
+                    >
+                      <img
+                        src="photographer/mad/05-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Talking over laptops"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="mad/09"
+                      aria-label="Open photo: A smile in the dark room"
+                    >
+                      <img
+                        src="photographer/mad/09-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A smile in the dark room"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="mad/14"
+                      aria-label="Open photo: Arms wide open"
+                    >
+                      <img
+                        src="photographer/mad/14-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Arms wide open"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="mad/02"
+                      aria-label="Open photo: Two of him"
+                    >
+                      <img
+                        src="photographer/mad/02-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two of him"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="seed" aria-label="Co-Found or Go Solo?">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -0.8deg">Co-Found or Go Solo?</h3>
+              <p><b>December 15, 2026</b>A founders’ night by SeedLegals. A dog came too.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 65.8cqw; --r: -0.7deg" data-k="seed/14">
+                  <button class="o" aria-label="Open photo: Three of them, one joke">
+                    <img
+                      src="photographer/seed/14.webp"
+                      srcset="photographer/seed/14-s.webp 760w, photographer/seed/14.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Three of them, one joke"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="seed/14"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="seed/06"
+                      aria-label="Open photo: The blue sweater"
+                    >
+                      <img
+                        src="photographer/seed/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The blue sweater"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="seed/12"
+                      aria-label="Open photo: The best listener"
+                    >
+                      <img
+                        src="photographer/seed/12-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The best listener"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="seed/15"
+                      aria-label="Open photo: Looking up"
+                    >
+                      <img
+                        src="photographer/seed/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Looking up"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="seed/05"
+                      aria-label="Open photo: Salad and good company"
+                    >
+                      <img
+                        src="photographer/seed/05-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Salad and good company"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="seed/11"
+                      aria-label="Open photo: Taking it in"
+                    >
+                      <img
+                        src="photographer/seed/11-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Taking it in"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="roof" aria-label="Rooftop Mixer">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 1.2deg">Rooftop Mixer</h3>
+              <p><b>August 26, 2025</b>A summer evening right under the Empire State Building.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 57.897cqw; --r: 0.5deg" data-k="roof/08">
+                  <button class="o" aria-label="Open photo: Five friends and the skyline">
+                    <img
+                      src="photographer/roof/08.webp"
+                      srcset="photographer/roof/08-s.webp 760w, photographer/roof/08.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1200"
+                      alt="Five friends and the skyline"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="roof/08"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.75"
+                      data-k="roof/05"
+                      aria-label="Open photo: Two smiles under the Empire State Building"
+                    >
+                      <img
+                        src="photographer/roof/05-s.webp"
+                        width="1200"
+                        height="1600"
+                        alt="Two smiles under the Empire State Building"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.75"
+                      data-k="roof/03"
+                      aria-label="Open photo: The crowd and the tower"
+                    >
+                      <img
+                        src="photographer/roof/03-s.webp"
+                        width="1200"
+                        height="1600"
+                        alt="The crowd and the tower"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="roof/07"
+                      aria-label="Open photo: Four friends on the roof"
+                    >
+                      <img
+                        src="photographer/roof/07-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Four friends on the roof"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.3333"
+                      data-k="roof/10"
+                      aria-label="Open photo: Four smiles and four hand signs"
+                    >
+                      <img
+                        src="photographer/roof/10-s.webp"
+                        width="1600"
+                        height="1200"
+                        alt="Four smiles and four hand signs"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="coffee" aria-label="The World’s Borough Bookshop">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">The World’s Borough Bookshop</h3>
+              <p><b>September 6, 2025</b>Marigolds and paper on a sidewalk in Jackson Heights.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 60.286cqw; --r: -0.8deg" data-k="coffee/07">
+                  <button class="o" aria-label="Open photo: Everyone in front of the bookshop">
+                    <img
+                      src="photographer/coffee/07.webp"
+                      srcset="photographer/coffee/07-s.webp 760w, photographer/coffee/07.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Everyone in front of the bookshop"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="coffee/07"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="coffee/03"
+                      aria-label="Open photo: Marigolds on the table"
+                    >
+                      <img
+                        src="photographer/coffee/03-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Marigolds on the table"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="coffee/13"
+                      aria-label="Open photo: Getting the table ready"
+                    >
+                      <img
+                        src="photographer/coffee/13-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Getting the table ready"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="coffee/09"
+                      aria-label="Open photo: Snacks at a sidewalk table"
+                    >
+                      <img
+                        src="photographer/coffee/09-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Snacks at a sidewalk table"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="coffee/01"
+                      aria-label="Open photo: Five people by the green banner"
+                    >
+                      <img
+                        src="photographer/coffee/01-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Five people by the green banner"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="pitch" aria-label="Founder Pitch Night">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 0.9deg">Founder Pitch Night</h3>
+              <p><b>December 11, 2025</b>Founders, microphones and a lot of brick.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 65.8cqw; --r: 0.6deg" data-k="pitch/01">
+                  <button class="o" aria-label="Open photo: Two microphones">
+                    <img
+                      src="photographer/pitch/01.webp"
+                      srcset="photographer/pitch/01-s.webp 760w, photographer/pitch/01.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Two microphones"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="pitch/01"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="pitch/13"
+                      aria-label="Open photo: A laugh against the brick"
+                    >
+                      <img
+                        src="photographer/pitch/13-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A laugh against the brick"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="pitch/06"
+                      aria-label="Open photo: Three on the white couch"
+                    >
+                      <img
+                        src="photographer/pitch/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three on the white couch"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="pitch/15"
+                      aria-label="Open photo: Pizza, and a hand in the air"
+                    >
+                      <img
+                        src="photographer/pitch/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Pizza, and a hand in the air"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="pitch/08"
+                      aria-label="Open photo: Three friends, one points at the camera"
+                    >
+                      <img
+                        src="photographer/pitch/08-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three friends, one points at the camera"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="pitch/05"
+                      aria-label="Open photo: Talking on the couch"
+                    >
+                      <img
+                        src="photographer/pitch/05-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Talking on the couch"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="cocktail" aria-label="Cocktail Mixer">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -0.8deg">Cocktail Mixer</h3>
+              <p><b>March 27, 2026</b>The bartender, the guests and one selfie.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 70.571cqw; --r: -0.5deg" data-k="cocktail/02">
+                  <button class="o" aria-label="Open photo: The bartender">
+                    <img
+                      src="photographer/cocktail/02.webp"
+                      srcset="photographer/cocktail/02-s.webp 760w, photographer/cocktail/02.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="The bartender"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="cocktail/02"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="cocktail/10"
+                      aria-label="Open photo: Three at the bar"
+                    >
+                      <img
+                        src="photographer/cocktail/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three at the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="cocktail/04"
+                      aria-label="Open photo: One selfie"
+                    >
+                      <img
+                        src="photographer/cocktail/04-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="One selfie"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="cocktail/17"
+                      aria-label="Open photo: The whole group"
+                    >
+                      <img
+                        src="photographer/cocktail/17-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The whole group"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="cocktail/11"
+                      aria-label="Open photo: Two at the bar"
+                    >
+                      <img
+                        src="photographer/cocktail/11-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two at the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="wednesday" aria-label="Wednesday Mixer">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 1.2deg">Wednesday Mixer</h3>
+              <p><b>November 5, 2025</b>Leather jackets and cherry blossoms, indoors, in November.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 65.8cqw; --r: 0.9deg" data-k="wednesday/16">
+                  <button class="o" aria-label="Open photo: Three smiles and an open hand">
+                    <img
+                      src="photographer/wednesday/16.webp"
+                      srcset="photographer/wednesday/16-s.webp 760w, photographer/wednesday/16.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Three smiles and an open hand"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="wednesday/16"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="wednesday/09"
+                      aria-label="Open photo: Two friends in purple and gray"
+                    >
+                      <img
+                        src="photographer/wednesday/09-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two friends in purple and gray"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="wednesday/07"
+                      aria-label="Open photo: Two peace signs"
+                    >
+                      <img
+                        src="photographer/wednesday/07-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two peace signs"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="wednesday/18"
+                      aria-label="Open photo: Under the cherry blossoms"
+                    >
+                      <img
+                        src="photographer/wednesday/18-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Under the cherry blossoms"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="wednesday/11"
+                      aria-label="Open photo: Two friends by the bar"
+                    >
+                      <img
+                        src="photographer/wednesday/11-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two friends by the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="wednesday/13"
+                      aria-label="Open photo: By the flowers"
+                    >
+                      <img
+                        src="photographer/wednesday/13-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="By the flowers"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="summer" aria-label="Summer Mixer">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">Summer Mixer</h3>
+              <p><b>August 12, 2026</b>A bar lit like honey.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 71.947cqw; --r: -0.7deg" data-k="summer/07">
+                  <button class="o" aria-label="Open photo: A smile in the amber light">
+                    <img
+                      src="photographer/summer/07.webp"
+                      srcset="photographer/summer/07-s.webp 760w, photographer/summer/07.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="A smile in the amber light"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="summer/07"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="summer/08"
+                      aria-label="Open photo: Behind the bar"
+                    >
+                      <img
+                        src="photographer/summer/08-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Behind the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="summer/09"
+                      aria-label="Open photo: Two friends by the gold wall"
+                    >
+                      <img
+                        src="photographer/summer/09-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Two friends by the gold wall"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="summer/10"
+                      aria-label="Open photo: A quiet look"
+                    >
+                      <img
+                        src="photographer/summer/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A quiet look"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="summer/12"
+                      aria-label="Open photo: A portrait in the dark"
+                    >
+                      <img
+                        src="photographer/summer/12-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A portrait in the dark"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="sec" id="graduations">
+        <div class="w gr">
+          <div class="gt0">
+            <h2>Graduations</h2>
+            <p class="lead">
+              The cap in the air, the family, and the walk around campus. Open one to see the whole day.
+            </p>
+          </div>
+          <a class="gc" href="#columbia-sipa" data-al="columbia-sipa"
+            ><span class="pn" style="--r: 1.2deg"
+              ><img
+                src="photographer/columbia-sipa/01.webp"
+                srcset="photographer/columbia-sipa/01-s.webp 466w, photographer/columbia-sipa/01.webp 1067w"
+                sizes="(max-width:899px) 50vw, 30vw"
+                width="1067"
+                height="1600"
+                alt="A cap held up next to the Alma Mater statue"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><b class="mk">Columbia, SIPA</b
+            ><span class="g2">From Alma Mater to the last word on the blackboard.</span
+            ><span class="see">See all 19 photos</span></a
+          ><a class="gc" href="#nyu-stern" data-al="nyu-stern"
+            ><span class="pn" style="--r: -1deg"
+              ><img
+                src="photographer/nyu-stern/07.webp"
+                srcset="photographer/nyu-stern/07-s.webp 466w, photographer/nyu-stern/07.webp 1067w"
+                sizes="(max-width:899px) 50vw, 30vw"
+                width="1067"
+                height="1600"
+                alt="The cap flies at the arch"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><b class="mk">NYU Stern</b
+            ><span class="g2">One graduate, one proud family and Washington Square.</span
+            ><span class="see">See all 18 photos</span></a
+          ><a class="gc" href="#nyu-tandon" data-al="nyu-tandon"
+            ><span class="pn" style="--r: 0.8deg"
+              ><img
+                src="photographer/nyu-tandon/04.webp"
+                srcset="photographer/nyu-tandon/04-s.webp 466w, photographer/nyu-tandon/04.webp 1067w"
+                sizes="(max-width:899px) 50vw, 30vw"
+                width="1067"
+                height="1600"
+                alt="The cap goes up between the trees"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><b class="mk">NYU Tandon</b
+            ><span class="g2">Purple gowns and red sculptures in downtown Brooklyn.</span
+            ><span class="see">See all 19 photos</span></a
+          ><a class="gc" href="#columbia-dumbo" data-al="columbia-dumbo"
+            ><span class="pn" style="--r: -0.7deg"
+              ><img
+                src="photographer/columbia-dumbo/09.webp"
+                srcset="photographer/columbia-dumbo/09-s.webp 466w, photographer/columbia-dumbo/09.webp 1067w"
+                sizes="(max-width:899px) 50vw, 30vw"
+                width="1067"
+                height="1600"
+                alt="The cap goes up between the brick buildings"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><b class="mk">Columbia, in Dumbo</b
+            ><span class="g2">A blue gown, a toy lion and a surprise with flowers.</span
+            ><span class="see">See all 20 photos</span></a
+          ><a class="gc" href="#fordham" data-al="fordham"
+            ><span class="pn" style="--r: 1deg"
+              ><img
+                src="photographer/fordham/18.webp"
+                srcset="photographer/fordham/18-s.webp 466w, photographer/fordham/18.webp 1067w"
+                sizes="(max-width:899px) 50vw, 30vw"
+                width="1067"
+                height="1600"
+                alt="A maroon stole flies into the air"
+                loading="lazy"
+                decoding="async"
+                draggable="false" /></span
+            ><b class="mk">Fordham</b
+            ><span class="g2">The whole day: the walk, the handshake and grandma’s thumbs up.</span
+            ><span class="see">See all 18 photos</span></a
+          >
+        </div>
+      </section>
+      <section class="sec" id="people">
+        <div class="w">
+          <h2>People</h2>
+          <p class="lead">A couple, a portrait, a birthday and a few headshots.</p>
+          <section class="ev" id="couple" aria-label="A couple in Dumbo">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">A couple in Dumbo</h3>
+              <p><b>May 18, 2026</b>Hand in hand from the bridge to the carousel to one quiet bench.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 72.11cqw; --r: 0.6deg" data-k="couple/02">
+                  <button class="o" aria-label="Open photo: Hand in hand, looking back">
+                    <img
+                      src="photographer/couple/02.webp"
+                      srcset="photographer/couple/02-s.webp 760w, photographer/couple/02.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Hand in hand, looking back"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="couple/02"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="couple/14"
+                      aria-label="Open photo: A kiss at the carousel"
+                    >
+                      <img
+                        src="photographer/couple/14-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A kiss at the carousel"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="couple/18"
+                      aria-label="Open photo: A kiss on a bench, red light in front"
+                    >
+                      <img
+                        src="photographer/couple/18-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A kiss on a bench, red light in front"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="couple/09"
+                      aria-label="Open photo: A dance under the trees"
+                    >
+                      <img
+                        src="photographer/couple/09-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A dance under the trees"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="couple/08"
+                      aria-label="Open photo: Hands over his eyes"
+                    >
+                      <img
+                        src="photographer/couple/08-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Hands over his eyes"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 0.6669"
+                      data-k="couple/12"
+                      aria-label="Open photo: A kiss at the bridge"
+                    >
+                      <img
+                        src="photographer/couple/12-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A kiss at the bridge"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="bt o all" data-al="couple">See all 20 photos</button>
+          </section>
+          <section class="ev" id="portraits" aria-label="Portraits in Dumbo">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 0.9deg">Portraits in Dumbo</h3>
+              <p><b>May 16, 2026</b>One afternoon by the water, and the sun was on our side.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 72.11cqw; --r: -0.5deg" data-k="portraits/12">
+                  <button class="o" aria-label="Open photo: Laughing under the arch">
+                    <img
+                      src="photographer/portraits/12.webp"
+                      srcset="photographer/portraits/12-s.webp 760w, photographer/portraits/12.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Laughing under the arch"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="portraits/12"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="portraits/11"
+                      aria-label="Open photo: Lit from behind by the sun"
+                    >
+                      <img
+                        src="photographer/portraits/11-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Lit from behind by the sun"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="portraits/02"
+                      aria-label="Open photo: A smile on the street"
+                    >
+                      <img
+                        src="photographer/portraits/02-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A smile on the street"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="portraits/10"
+                      aria-label="Open photo: Wind in her hair"
+                    >
+                      <img
+                        src="photographer/portraits/10-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Wind in her hair"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="portraits/15"
+                      aria-label="Open photo: At the carousel"
+                    >
+                      <img
+                        src="photographer/portraits/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="At the carousel"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="portraits/19"
+                      aria-label="Open photo: On a bench, red lights in front"
+                    >
+                      <img
+                        src="photographer/portraits/19-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="On a bench, red lights in front"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="bt o all" data-al="portraits">See all 20 photos</button>
+          </section>
+          <section class="ev" id="birthday" aria-label="A 27th birthday">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -0.8deg">A 27th birthday</h3>
+              <p><b>October 24, 2026</b>From the first drink to the candles.</p>
+            </div>
+            <div class="mo fl">
+              <div class="mi">
+                <div class="pn" style="--p: 69.343cqw; --r: 0.9deg" data-k="birthday/19">
+                  <button class="o" aria-label="Open photo: Here comes the cake">
+                    <img
+                      src="photographer/birthday/19.webp"
+                      srcset="photographer/birthday/19-s.webp 760w, photographer/birthday/19.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Here comes the cake"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="birthday/19"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="birthday/10"
+                      aria-label="Open photo: Three friends and a secret"
+                    >
+                      <img
+                        src="photographer/birthday/10-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Three friends and a secret"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="birthday/15"
+                      aria-label="Open photo: The loudest laugh at the bar"
+                    >
+                      <img
+                        src="photographer/birthday/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="The loudest laugh at the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="birthday/12"
+                      aria-label="Open photo: Flowers and a drink"
+                    >
+                      <img
+                        src="photographer/birthday/12-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Flowers and a drink"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="birthday/06"
+                      aria-label="Open photo: A story at the bar"
+                    >
+                      <img
+                        src="photographer/birthday/06-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A story at the bar"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr h5"
+                      style="--a: 0.6669"
+                      data-k="birthday/08"
+                      aria-label="Open photo: Reaching for the chandelier"
+                    >
+                      <img
+                        src="photographer/birthday/08-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="Reaching for the chandelier"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="hydrangeas" aria-label="Hydrangeas">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: 1.2deg">Hydrangeas</h3>
+              <p><b>June 26, 2026</b>Two friends, two cameras and one very blue hedge.</p>
+            </div>
+            <div class="mo">
+              <div class="mi">
+                <div class="pn" style="--p: 69.343cqw; --r: -0.7deg" data-k="hydrangeas/19">
+                  <button class="o" aria-label="Open photo: Two friends in front of the blue hedge">
+                    <img
+                      src="photographer/hydrangeas/19.webp"
+                      srcset="photographer/hydrangeas/19-s.webp 760w, photographer/hydrangeas/19.webp 1600w"
+                      sizes="(max-width:899px) 100vw, 66vw"
+                      width="1600"
+                      height="1067"
+                      alt="Two friends in front of the blue hedge"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    /></button
+                  ><button class="pc" data-p="hydrangeas/19"></button>
+                </div>
+                <div class="sdq">
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hydrangeas/02"
+                      aria-label="Open photo: A pose by the hydrangeas"
+                    >
+                      <img
+                        src="photographer/hydrangeas/02-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="A pose by the hydrangeas"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="hydrangeas/18"
+                      aria-label="Open photo: A white dress and a blue hedge"
+                    >
+                      <img
+                        src="photographer/hydrangeas/18-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="A white dress and a blue hedge"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr"
+                      style="--a: 0.6669"
+                      data-k="hydrangeas/20"
+                      aria-label="Open photo: An arm up among the flowers"
+                    >
+                      <img
+                        src="photographer/hydrangeas/20-s.webp"
+                        width="1067"
+                        height="1600"
+                        alt="An arm up among the flowers"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      /></button
+                    ><button
+                      class="fr"
+                      style="--a: 1.4995"
+                      data-k="hydrangeas/12"
+                      aria-label="Open photo: Behind the camera"
+                    >
+                      <img
+                        src="photographer/hydrangeas/12-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Behind the camera"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                  <div class="rw">
+                    <button
+                      class="fr h5"
+                      style="--a: 1.4995"
+                      data-k="hydrangeas/15"
+                      aria-label="Open photo: Leaning in to smile"
+                    >
+                      <img
+                        src="photographer/hydrangeas/15-s.webp"
+                        width="1600"
+                        height="1067"
+                        alt="Leaning in to smile"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ev" id="headshots" aria-label="Headshots">
+            <div class="eh">
+              <h3 class="tp mk" style="--r: -1.4deg">Headshots</h3>
+              <p>Outdoors, by a brick wall, or in your own conference room.</p>
+            </div>
+            <div class="hs">
+              <div class="pn" style="--r: -0.7deg" data-k="headshots/58">
+                <button class="o" aria-label="Open photo: A headshot outdoors">
+                  <img
+                    src="photographer/headshots/58.webp"
+                    srcset="photographer/headshots/58-s.webp 466w, photographer/headshots/58.webp 1067w"
+                    sizes="(max-width:899px) 50vw, 24vw"
+                    width="1067"
+                    height="1600"
+                    alt="A headshot outdoors"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </button>
+              </div>
+              <div class="pn" style="--r: 0.8deg" data-k="headshots/05">
+                <button class="o" aria-label="Open photo: A headshot in a conference room">
+                  <img
+                    src="photographer/headshots/05.webp"
+                    srcset="photographer/headshots/05-s.webp 466w, photographer/headshots/05.webp 1067w"
+                    sizes="(max-width:899px) 50vw, 24vw"
+                    width="1067"
+                    height="1600"
+                    alt="A headshot in a conference room"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </button>
+              </div>
+              <div class="pn" style="--r: -0.5deg" data-k="headshots/60">
+                <button class="o" aria-label="Open photo: A headshot by a brick wall">
+                  <img
+                    src="photographer/headshots/60.webp"
+                    srcset="photographer/headshots/60-s.webp 466w, photographer/headshots/60.webp 1067w"
+                    sizes="(max-width:899px) 50vw, 24vw"
+                    width="1067"
+                    height="1600"
+                    alt="A headshot by a brick wall"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </button>
+              </div>
+              <div class="pn" style="--r: 0.6deg" data-k="headshots/08">
+                <button class="o" aria-label="Open photo: A second headshot in the same room">
+                  <img
+                    src="photographer/headshots/08.webp"
+                    srcset="photographer/headshots/08-s.webp 466w, photographer/headshots/08.webp 1067w"
+                    sizes="(max-width:899px) 50vw, 24vw"
+                    width="1067"
+                    height="1600"
+                    alt="A second headshot in the same room"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <section class="dark" id="video">
+      <div class="w vdw">
+        <div>
+          <h2>Video</h2>
+          <p class="lead">
+            One day, cut three ways: the Madison Avenue hackathon on December&nbsp;11, 2026. Which one sounds
+            like your event?
+          </p>
+        </div>
+        <div class="vd" id="vd"></div>
+      </div>
+      <div class="w pr" id="prices">
+        <div class="tpb">
+          <div>
+            <h2>Prices</h2>
+            <p class="lead">
+              Pick a ticket and write on it. It opens as an email to me, so you can still change it.
+            </p>
+          </div>
+          <div class="hr">
+            <span id="hl">Hours</span>
+            <div role="group" aria-labelledby="hl">
+              <button id="hm" aria-label="One hour less">−</button
+              ><output id="ho" aria-live="polite">2 hours</output
+              ><button id="hp" aria-label="One hour more">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="tk" id="tk"></div>
+        <div class="sd">
+          <a class="bt" id="se" href="#">Email this ticket</a
+          ><button class="bt o" id="cp">Copy it instead</button>
+        </div>
+        <p class="tr">
+          Two hours is the minimum. Travel is $30 to $120 in New York City and New Jersey, depending on how
+          far it is. Somewhere else? Ask me for a price.
+        </p>
+        <div class="pk" id="pk" aria-live="polite"></div>
+      </div>
+    </section>
+    <footer class="ft" id="contact">
+      <div class="w">
+        <div class="pn">
+          <img
+            src="photographer/pika.webp"
+            width="760"
+            height="1013"
+            alt="Pika aiming a camera with a flash on top"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2>I’m Pika</h2>
+          <p class="lead">I take photos in New York. The rest of the week I design apps.</p>
+          <dl>
+            <dt>Email</dt>
+            <dd><a href="mailto:senhuang.cai9h@gmail.com">senhuang.cai9h@gmail.com</a></dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+19293296126">(929) 329-6126</a></dd>
+            <dt>Instagram</dt>
+            <dd>
+              <a href="https://instagram.com/pikkkka_shoots" target="_blank" rel="noopener"
+                >@pikkkka_shoots</a
+              >
+            </dd>
+            <dt>Design work</dt>
+            <dd><a href="./">pikacai.com</a></dd>
+          </dl>
+        </div>
+      </div>
+    </footer>
+    <dialog class="al" id="al" aria-labelledby="aln">
+      <div class="ah">
+        <div class="w">
+          <h2 class="tp mk" id="aln" style="letter-spacing: 0; font-weight: 400"></h2>
+          <p></p>
+          <button class="xb" data-x>Close</button>
+        </div>
+      </div>
+      <div class="w">
+        <div class="jg"></div>
+        <div class="af"></div>
+      </div>
+    </dialog>
+    <dialog class="vw" id="vw" aria-label="Photo">
+      <div class="vh">
+        <span class="tp mk"></span>
+        <p></p>
+        <button class="vb c2" data-c></button><button class="vb mg2" data-m></button
+        ><button class="xb" data-x>Close</button>
+      </div>
+      <div class="st">
+        <div class="pn big"><img alt="" draggable="false" /></div>
+        <button class="ar l" aria-label="Previous photo">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 4l-8 8 8 8" />
+          </svg></button
+        ><button class="ar r" aria-label="Next photo">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 4l8 8-8 8" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+    <div class="lp0" id="lp0" aria-hidden="true"><div></div></div>
+    <div class="say" id="say" role="status"></div>
 
-<!-- CONTACT -->
-<section id="contact">
-  <span class="no" style="font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--muted)">№ 03 — Let's work together</span>
-  <h2>Tell me about<br>your <em>event.</em></h2>
-  <a class="crow" href="mailto:senhuang.cai9h@gmail.com"><span class="k">Email</span><span class="v">senhuang.cai9h@gmail.com</span></a>
-  <a class="crow" href="tel:+19293296126"><span class="k">Phone</span><span class="v">(929) 329-6126</span></a>
-  <a class="crow" href="https://instagram.com/pikkkka_shoots" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@pikkkka_shoots</span></a>
-</section>
-
-<footer>
-  <div class="big">pika</div>
-  <span>PIKA · New York City</span>
-  <span>© <span id="yr"></span> — All rights reserved</span>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lb" id="lb">
-  <div class="lb-top"><span class="count" id="lbCount"></span><button class="x" id="lbX">Close ✕</button></div>
-  <div class="lb-stage" id="lbStage">
-    <div class="lb-track" id="lbTrack"></div>
-    <div class="lb-arrows"><button id="lbPrev">‹</button><button id="lbNext">›</button></div>
-  </div>
-  <div class="lb-cap" id="lbCap"></div>
-</div>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  requestAnimationFrame(()=>document.body.classList.add('loaded'));
-
-  /* ---- PHOTOS (edit filenames/titles here) ----
-     Add  v:true  to a vertical (portrait) photo so it goes in the Portraits group. */
-  const PHOTOS = [
-    { src:"photographer/work-1.jpg",  cat:"social", title:"Founder Draft" },
-    { src:"photographer/work-2.jpg",  cat:"guest",  title:"At the desk", v:true },
-    { src:"photographer/work-4.jpg",  cat:"pitch",  title:"Meet the judges" },
-    { src:"photographer/work-7.jpg",  cat:"social", title:"The afterparty" },
-    { src:"photographer/work-8.jpg",  cat:"pitch",  title:"The talk", v:true },
-    { src:"photographer/work-3.jpg",  cat:"guest",  title:"The founders" },
-    { src:"photographer/work-5.jpg",  cat:"social", title:"The celebration" },
-    { src:"photographer/work-11.jpg", cat:"pitch",  title:"Leadership panel" },
-    { src:"photographer/work-9.jpg",  cat:"guest",  title:"The lounge" },
-    { src:"photographer/work-10.jpg", cat:"social", title:"Good company" },
-    { src:"photographer/work-6.jpg",  cat:"pitch",  title:"The winner" },
-    { src:"photographer/work-12.jpg", cat:"social", title:"Caught laughing" },
-    { src:"photographer/work-13.jpg", cat:"guest",  title:"Networking" },
-  ];
-  /* display order: horizontals first, then verticals (the lightbox follows this order too) */
-  const LIST = [...PHOTOS.filter(p=>!p.v), ...PHOTOS.filter(p=>p.v)];
-
-  function placeholder(){
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgb(22,25,30)"/><stop offset="1" stop-color="rgb(12,13,16)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="rgb(95,98,92)" font-family="serif" font-style="italic" font-size="32" text-anchor="middle" dominant-baseline="middle">your photo</text></svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-  const FB = placeholder();
-
-  /* hero thumb */
-  (function(){const el=document.getElementById('heroThumb');el.style.backgroundImage=`url('${FB}')`;
-    const t=new Image();t.onload=()=>el.style.backgroundImage="url('photographer/hero.jpg?v=3')";t.src='photographer/hero.jpg?v=3';})();
-
-  /* marquee */
-  const words=['Events','Portraits','Nights','Launches','Demo Days','Galas','Pitches','Openings'];
-  const line=words.map(w=>`<span>${w}</span>`).join('');
-  document.getElementById('track').innerHTML=line+line;
-
-  /* featured strip = first 5 */
-  const strip=document.getElementById('strip');
-  PHOTOS.slice(0,5).forEach((p,i)=>{
-    const idx=LIST.indexOf(p);
-    const c=document.createElement('button');
-    c.className='card'; c.setAttribute('aria-label',p.title); c.style.setProperty('--r',p.v?'2/3':'3/2');
-    c.innerHTML=`<span class="tag">${p.cat}</span><img loading="lazy" alt="${p.title}"><div class="meta"><div class="t">${p.title}</div></div>`;
-    const img=c.querySelector('img'); img.src=p.src; img.onerror=()=>img.src=FB;
-    c.addEventListener('click',()=>openLb(idx));
-    strip.appendChild(c);
-  });
-
-  /* gallery */
-  const galH=document.getElementById('galH'), galV=document.getElementById('galV'), band=document.getElementById('band');
-  LIST.forEach((p,i)=>{
-    const f=document.createElement('button');
-    f.type='button'; f.className='frame'; f.dataset.cat=p.cat; f.setAttribute('aria-label',p.title);
-    f.innerHTML=`<span class="pic"><img loading="lazy" alt="${p.title} — ${p.cat}"></span><span class="meta"><span class="t"><span class="n">${String(i+1).padStart(2,'0')}</span>${p.title}</span><span class="c">${p.cat}</span></span>`;
-    const img=f.querySelector('img'); img.src=p.src; img.onerror=()=>img.src=FB;
-    f.addEventListener('click',()=>openLb(i));
-    (p.v?galV:galH).appendChild(f);
-  });
-  /* keep rows even: with an odd number of horizontals, the first one becomes a full-width cover */
-  function layout(){
-    const vis=[...galH.querySelectorAll('.frame:not(.hide)')];
-    vis.forEach((f,k)=>f.classList.toggle('wide',k===0&&vis.length%2===1));
-    band.classList.toggle('hide',!galV.querySelector('.frame:not(.hide)'));
-  }
-  layout();
-
-  /* filters */
-  document.getElementById('filters').addEventListener('click',e=>{
-    if(e.target.tagName!=='BUTTON')return;
-    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
-    e.target.classList.add('active');
-    const f=e.target.dataset.f;
-    document.querySelectorAll('.frame').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.cat!==f));
-    layout();
-  });
-
-  /* services accordion */
-  document.querySelectorAll('[data-svc] .svc-top').forEach(top=>{
-    top.addEventListener('click',()=>{
-      const s=top.closest('[data-svc]'); const open=s.classList.contains('open');
-      document.querySelectorAll('[data-svc]').forEach(x=>x.classList.remove('open'));
-      if(!open)s.classList.add('open');
-    });
-  });
-
-  /* nav scrolled */
-  const nav=document.getElementById('nav');
-  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
-
-  /* reveals */
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
-  document.querySelectorAll('.frame').forEach(el=>io.observe(el));
-
-  /* ---- LIGHTBOX with swipe ---- */
-  const lb=document.getElementById('lb'),track=document.getElementById('lbTrack'),
-        cap=document.getElementById('lbCap'),count=document.getElementById('lbCount');
-  let cur=0, built=false;
-  function build(){
-    track.innerHTML=LIST.map(p=>`<div class="lb-slide"><img alt="${p.title}" src="${p.src}" onerror="this.src='${FB}'"></div>`).join('');
-    built=true;
-  }
-  function render(){
-    track.style.transform=`translateX(${-cur*100}%)`;
-    cap.innerHTML=`<span class="tg">${LIST[cur].cat}</span>${LIST[cur].title}`;
-    count.textContent=`${String(cur+1).padStart(2,'0')} / ${String(LIST.length).padStart(2,'0')}`;
-  }
-  function openLb(i){if(!built)build();cur=i;render();lb.classList.add('open');document.body.style.overflow='hidden';}
-  function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
-  function go(d){cur=(cur+d+LIST.length)%LIST.length;render();}
-  document.getElementById('lbX').addEventListener('click',closeLb);
-  document.getElementById('lbPrev').addEventListener('click',()=>go(-1));
-  document.getElementById('lbNext').addEventListener('click',()=>go(1));
-  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
-  /* swipe */
-  let sx=0,sy=0,dragging=false;
-  const stage=document.getElementById('lbStage');
-  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;dragging=true;},{passive:true});
-  stage.addEventListener('touchend',e=>{
-    if(!dragging)return;dragging=false;
-    const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) go(dx<0?1:-1);
-    else if(dy>90 && Math.abs(dy)>Math.abs(dx)) closeLb();
-  },{passive:true});
-</script>
-</body>
+    <script src="photographer/app.js"></script>
+  </body>
 </html>

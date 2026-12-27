@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Cloud, a case study by Pika Cai</title>
+    <meta
+      name="description"
+      content="AI-driven account planning. Sellers see who to talk to, and what to do next."
+    />
+    <meta property="og:title" content="Google Cloud, a case study by Pika Cai" />
+    <meta
+      property="og:description"
+      content="AI-driven account planning. Sellers see who to talk to, and what to do next."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pikacai.com/google-cloud.html" />
+    <meta property="og:image" content="https://pikacai.com/site/og/google-cloud.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/apple.png" />
+    
+    
+    
+    <script type="module" crossorigin src="/assets/google-cloud-7285922a.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-3cfb730f.js">
+    <link rel="modulepreload" crossorigin href="/assets/sound-249e3c4f.js">
+    <link rel="modulepreload" crossorigin href="/assets/images-60fb060c.js">
+    <link rel="modulepreload" crossorigin href="/assets/projects-7a43dfb7.js">
+    <link rel="modulepreload" crossorigin href="/assets/case-67dcadc8.js">
+    <link rel="modulepreload" crossorigin href="/assets/analytics-4114ff60.js">
+    <link rel="stylesheet" href="/assets/sound-1b1f88c9.css">
+    <link rel="stylesheet" href="/assets/case-e31abafc.css">
+    <link rel="stylesheet" href="/assets/google-cloud-cd9edc4d.css">
+  </head>
+  <body data-case="gc">
+    <header class="st">
+      <div class="w">
+        <nav class="nav"><a class="br" href="./"
+  ><svg viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="var(--nb,#0E1330)" />
+    <g
+      transform="translate(7.200 7.200) scale(.225)"
+      fill="none"
+      stroke="var(--nf,#fff)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M30 80V34a8 8 0 0 1 8-8h14a19 19 0 0 1 0 38H40" stroke-width="11" />
+      <path d="M45 80V50a3 3 0 0 1 3-3h3a8 8 0 0 0 0-16" stroke-width="8" opacity=".85" />
+    </g></svg
+  >Pika Cai</a
+><a href="./#work">Work</a><a href="about.html">About</a><a href="photographer.html">Photographer</a
+><a href="resume.html">Résumé</a><a href="mailto:senhuang.cai9h@gmail.com">Email me</a>
+</nav>
+        <div class="top wt">
+          <div>
+            <h1>Google<br />Cloud</h1>
+            <p class="one">AI-driven account planning. Sellers see who to talk to, and what to do next.</p>
+            <div class="kf">
+              <p><b>+15%</b><span>lead conversion rate</span></p>
+              <p><b>−60%</b><span>time to search for a client</span></p>
+              <p><b>14</b><span>weeks</span></p>
+            </div>
+          </div>
+          <div class="stw">
+            <div class="stage wd" style="--ar: 0.62">
+              <figure>
+                <span class="im"
+                  ><img
+                    src="/site/img/gc3-org.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="2528"
+                    height="1492"
+                    alt="Organization view. Who’s who at the client, with AI insights for each person."
+                /></span>
+                <figcaption>
+                  <b>Organization view</b>Who’s who at the client, with AI insights for each person.
+                </figcaption>
+              </figure>
+              <figure>
+                <span class="im"
+                  ><img
+                    src="/site/img/gc3-map.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="2236"
+                    height="1068"
+                    alt="Map view. Who on our team knows whom on theirs."
+                /></span>
+                <figcaption><b>Map view</b>Who on our team knows whom on theirs.</figcaption>
+              </figure>
+              <figure>
+                <span class="im"
+                  ><img
+                    src="/site/img/gc3-lst.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1972"
+                    height="1432"
+                    alt="List and detail. Every contact, with a short AI summary."
+                /></span>
+                <figcaption><b>List and detail</b>Every contact, with a short AI summary.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="sheet">
+      <div class="tocw"></div>
+      <section class="gl" id="overview" data-n="Overview">
+        <div class="w">
+          <div class="g3">
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"
+                  /></svg
+              ></span>
+              <h2>Problem</h2>
+              <p>
+                Planning a client account took too much manual work, in tools that didn’t agree with each
+                other.
+              </p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M40,184h64v24a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8ZM208,40H160a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V48A8,8,0,0,0,208,40Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M208,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H160V176h24a8,8,0,0,0,0-16H160V136h24a8,8,0,0,0,0-16H160V96h24a8,8,0,0,0,0-16H160V48h48V208ZM77.66,26.34a8,8,0,0,0-11.32,0l-32,32A8,8,0,0,0,32,64V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V64a8,8,0,0,0-2.34-5.66ZM48,176V80H64v96ZM80,80H96v96H80ZM72,43.31,92.69,64H51.31ZM48,208V192H96v16Z"
+                  /></svg
+              ></span>
+              <h2>What I did</h2>
+              <p>
+                I designed three views of one client: a list, a map and an org chart, with AI help inside.
+              </p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg
+              ></span>
+              <h2>Result</h2>
+              <p>Lead conversion went up 15%. People spend 60% less time searching for clients.</p>
+            </div>
+          </div>
+          <dl class="fx" style="--n: 4">
+            <div>
+              <dt>Role</dt>
+              <dd>UX designer</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>14 weeks</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>Cornell and Google</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Material UI, Bard, Figma</dd>
+            </div>
+          </dl>
+          <ol class="po" style="--n: 5">
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,64V192a8,8,0,0,1-8,8H80L45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,224h0ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216ZM88,112a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm0,32a8,8,0,0,1,8-8h64a8,8,0,1,1,0,16H96A8,8,0,0,1,88,144Z"
+                  /></svg></span
+              ><b>Listen</b><span>User interviews</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,80l-96,56L32,80l96-56Z" opacity="0.2" />
+                  <path
+                    d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"
+                  /></svg></span
+              ><b>Sort</b><span>Three problems</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M104,168a40,40,0,1,1-40-40A40,40,0,0,1,104,168Zm88-40a40,40,0,1,0,40,40A40,40,0,0,0,192,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"
+                  /></svg></span
+              ><b>Compare</b><span>Four tools on the market</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M128,48,68.32,70.38a8,8,0,0,0-5.08,6.17L40,216l139.45-23.24a8,8,0,0,0,6.17-5.08L208,128Zm-4,104a20,20,0,1,1,20-20A20,20,0,0,1,124,152Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"
+                  /></svg></span
+              ><b>Design</b><span>Three views of one client</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M167.18,140.82,94.77,213.23a36.77,36.77,0,0,1-52,0h0a36.77,36.77,0,0,1,0-52l30-30c9.37-3.65,25.78-6.36,47.18,4.82S157.81,144.47,167.18,140.82Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z"
+                  /></svg></span
+              ><b>Test</b><span>With Google’s UX team</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="s" id="people" data-n="People">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"
+                  /></svg></span
+              >People
+            </div>
+            <div>
+              <h2>Many people work on one client</h2>
+              <p>I designed for the two who do it every day: sellers and customer engineers.</p>
+            </div>
+          </div>
+          <ul class="wh">
+            <li class="pr1">
+              <img
+                src="/site/img/gc3-psell.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="258"
+                alt="Sellers"
+              /><b>Sellers</b>
+            </li>
+            <li class="pr1">
+              <img
+                src="/site/img/gc3-peng.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="260"
+                alt="Customer engineers"
+              /><b>Customer engineers</b>
+            </li>
+            <li class="">
+              <img
+                src="/site/img/gc3-pspec.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="260"
+                alt="Sales specialists"
+              /><b>Sales specialists</b>
+            </li>
+            <li class="">
+              <img
+                src="/site/img/gc3-ppost.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="262"
+                alt="Post-sales"
+              /><b>Post-sales</b>
+            </li>
+            <li class="">
+              <img
+                src="/site/img/gc3-psec.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="262"
+                alt="Specialists, like security"
+              /><b>Specialists, like security</b>
+            </li>
+            <li class="">
+              <img
+                src="/site/img/gc3-pmgr.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="260"
+                alt="Managers"
+              /><b>Managers</b>
+            </li>
+            <li class="">
+              <img
+                src="/site/img/gc3-ppart.webp"
+                loading="lazy"
+                decoding="async"
+                width="260"
+                height="262"
+                alt="Partners"
+              /><b>Partners</b>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="s" id="research" data-n="Research">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,64V192a8,8,0,0,1-8,8H80L45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,224h0ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216ZM88,112a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm0,32a8,8,0,0,1,8-8h64a8,8,0,1,1,0,16H96A8,8,0,0,1,88,144Z"
+                  /></svg></span
+              >Research
+            </div>
+            <div>
+              <h2>“Information is everywhere”</h2>
+              <p>We interviewed people who plan accounts. Three problems came up again and again.</p>
+            </div>
+          </div>
+          <div class="qu" style="--n: 3">
+            <div>
+              <h4>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M232,64V192a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H224A8,8,0,0,1,232,64Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-16-64a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,128Zm0-32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,96ZM72,160a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h8A8,8,0,0,1,72,160Zm96,0a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,160Zm40,0a8,8,0,0,1-8,8h-8a8,8,0,0,1,0-16h8A8,8,0,0,1,208,160Z"
+                    /></svg></span
+                >Manual work
+              </h4>
+              <ul>
+                <li>It takes time to organize the data and find the right person to contact.</li>
+                <li>Each plan is out of date soon after it’s written.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M204,168a28,28,0,0,0,12-2.69V208a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V165.31a28,28,0,1,1,0-50.62V72a8,8,0,0,1,8-8h46.69a28,28,0,1,1,50.61,0H208a8,8,0,0,1,8,8v42.69A28,28,0,1,0,204,168Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M220.27,158.54a8,8,0,0,0-7.7-.46,20,20,0,1,1,0-36.16A8,8,0,0,0,224,114.69V72a16,16,0,0,0-16-16H171.78a35.36,35.36,0,0,0,.22-4,36.15,36.15,0,0,0-11.36-26.25,36,36,0,0,0-60.55,23.63,36.56,36.56,0,0,0,.14,6.62H64A16,16,0,0,0,48,72v32.22a35.36,35.36,0,0,0-4-.22,36.12,36.12,0,0,0-26.24,11.36,35.7,35.7,0,0,0-9.69,27,36.08,36.08,0,0,0,33.31,33.6,36.56,36.56,0,0,0,6.62-.14V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V165.31A8,8,0,0,0,220.27,158.54ZM208,208H64V165.31a8,8,0,0,0-11.43-7.23,20,20,0,1,1,0-36.16A8,8,0,0,0,64,114.69V72h46.69a8,8,0,0,0,7.23-11.43,20,20,0,1,1,36.16,0A8,8,0,0,0,161.31,72H208v32.23a35.68,35.68,0,0,0-6.62-.14A36,36,0,0,0,204,176a35.36,35.36,0,0,0,4-.22Z"
+                    /></svg></span
+                >Tools that don’t agree
+              </h4>
+              <ul>
+                <li>“Information is not consistent across platforms.”</li>
+                <li>“Requires review of diverse data sources without easy access.”</li>
+              </ul>
+            </div>
+            <div>
+              <h4>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2" />
+                    <path
+                      d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
+                    /></svg></span
+                >Slow client search
+              </h4>
+              <ul>
+                <li>“I’m unsure who we’ve already contacted.”</li>
+                <li>“Who is the decision maker?”</li>
+              </ul>
+            </div>
+          </div>
+          <div class="dec">
+            <span class="ic"
+              ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M208,104a79.86,79.86,0,0,1-30.59,62.92A24.29,24.29,0,0,0,168,186v6a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-6a24.11,24.11,0,0,0-9.3-19A79.87,79.87,0,0,1,48,104.45C47.76,61.09,82.72,25,126.07,24A80,80,0,0,1,208,104Z"
+                  opacity="0.2"
+                />
+                <path
+                  d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"
+                /></svg
+            ></span>
+            <p><b>Decision</b>Put everything about a client in one place, and let AI do the reading.</p>
+          </div>
+          <div class="sub">
+            <h3>What I compared</h3>
+            <p>How Salesforce, DemandFarm, Aviso and C3.ai show who knows whom at a client.</p>
+          </div>
+        </div>
+      </section>
+      <section class="s k" id="final" data-n="Three views">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"
+                  /></svg></span
+              >Final design
+            </div>
+            <div>
+              <h2>One client, three ways to see it</h2>
+              <p>
+                The same people, shown as a list, a map and an org chart. AI help sits right next to them.
+              </p>
+            </div>
+          </div>
+          <div class="vw">
+            <div>
+              <h3>List and detail</h3>
+              <p>Everyone you know at the client, in one list. Open a person to see more.</p>
+              <ul class="li ye">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>An AI summary of the last two weeks</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>Personal details, like a birthday</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>Recent meetings and emails, with the mood of each</span>
+                </li>
+              </ul>
+            </div>
+            <div class="fg">
+              <span class="im" data-z
+                ><img
+                  src="/site/img/gc3-lst.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1972"
+                  height="1432"
+                  alt="List and detail. Everyone you know at the client, in one list. Open a person to see more."
+              /></span>
+            </div>
+          </div>
+          <div class="vw fl1">
+            <div>
+              <h3>Map view</h3>
+              <p>Who on our team knows whom on theirs.</p>
+              <ul class="li ye">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>The color of a line shows how the relationship is going</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>AI suggests the best person to make contact</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>It can draft the next message for you</span>
+                </li>
+              </ul>
+            </div>
+            <div class="fg">
+              <span class="im" data-z
+                ><img
+                  src="/site/img/gc3-map.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="2236"
+                  height="1068"
+                  alt="Map view. Who on our team knows whom on theirs."
+              /></span>
+            </div>
+          </div>
+          <div class="vw">
+            <div>
+              <h3>Organization view</h3>
+              <p>The client’s org chart, with insights for each person.</p>
+              <ul class="li ye">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>See how positive the last talks were</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>AI suggests people you forgot to add</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>Open the chart to see details</span>
+                </li>
+              </ul>
+            </div>
+            <div class="fg">
+              <span class="im" data-z
+                ><img
+                  src="/site/img/gc3-org.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="2528"
+                  height="1492"
+                  alt="Organization view. The client’s org chart, with insights for each person."
+              /></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="results" data-n="Results">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg></span
+              >Results
+            </div>
+            <div><h2>More clients won, less time searching</h2></div>
+          </div>
+          <div class="nu" style="--n: 2">
+            <div>
+              <b>+15%</b>
+              <p>lead conversion rate</p>
+            </div>
+            <div>
+              <b>−60%</b>
+              <p>average time to search for a client</p>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>The team, at Google in New York</h3>
+            <div class="tm">
+              <figure class="fg">
+                <span class="im" data-z
+                  ><img
+                    src="/site/img/gc3-team.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1536"
+                    height="1066"
+                    alt="Our team of seven at the Google office, in front of a wall that says Focus on the user and all else will follow"
+                /></span>
+                <figcaption>
+                  The wall behind us says it best: focus on the user, and all else will follow.
+                </figcaption>
+              </figure>
+              <ul class="le" style="--n: 3">
+                <li>
+                  <b>Work as one team</b>The best ideas had more than one person’s fingerprints on them.
+                </li>
+                <li><b>“Just google it”</b>Look it up before you argue about it.</li>
+                <li><b>Ask early</b>In asking, everything becomes possible.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <a class="nx"></a>
+    <footer class="end">
+      <div class="w">
+        <h2>Want to talk about this one?</h2>
+        <div class="a">
+          <a class="btn" href="mailto:senhuang.cai9h@gmail.com">senhuang.cai9h@gmail.com</a
+          ><button class="btn l" data-copy>Copy email</button><a class="btn l" href="./#work">All projects</a>
+        </div>
+      </div>
+    </footer>
+
+    
+    
+  </body>
+</html>

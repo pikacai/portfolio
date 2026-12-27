@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reframe, a case study by Pika Cai</title>
+    <meta name="description" content="A calmer first run for an app that helps people drink less." />
+    <meta property="og:title" content="Reframe, a case study by Pika Cai" />
+    <meta property="og:description" content="A calmer first run for an app that helps people drink less." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pikacai.com/reframe.html" />
+    <meta property="og:image" content="https://pikacai.com/site/og/reframe.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/apple.png" />
+    
+    
+    
+    <script type="module" crossorigin src="/assets/reframe-3421faf1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-3cfb730f.js">
+    <link rel="modulepreload" crossorigin href="/assets/sound-249e3c4f.js">
+    <link rel="modulepreload" crossorigin href="/assets/images-60fb060c.js">
+    <link rel="modulepreload" crossorigin href="/assets/projects-7a43dfb7.js">
+    <link rel="modulepreload" crossorigin href="/assets/case-67dcadc8.js">
+    <link rel="modulepreload" crossorigin href="/assets/analytics-4114ff60.js">
+    <link rel="stylesheet" href="/assets/sound-1b1f88c9.css">
+    <link rel="stylesheet" href="/assets/case-e31abafc.css">
+    <link rel="stylesheet" href="/assets/reframe-094fb177.css">
+  </head>
+  <body data-case="rf">
+    <header class="st">
+      <div class="w">
+        <nav class="nav"><a class="br" href="./"
+  ><svg viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="var(--nb,#0E1330)" />
+    <g
+      transform="translate(7.200 7.200) scale(.225)"
+      fill="none"
+      stroke="var(--nf,#fff)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M30 80V34a8 8 0 0 1 8-8h14a19 19 0 0 1 0 38H40" stroke-width="11" />
+      <path d="M45 80V50a3 3 0 0 1 3-3h3a8 8 0 0 0 0-16" stroke-width="8" opacity=".85" />
+    </g></svg
+  >Pika Cai</a
+><a href="./#work">Work</a><a href="about.html">About</a><a href="photographer.html">Photographer</a
+><a href="resume.html">Résumé</a><a href="mailto:senhuang.cai9h@gmail.com">Email me</a>
+</nav>
+        <div class="top">
+          <div>
+            <h1>Reframe</h1>
+            <p class="one">A calmer first run for an app that helps people drink less.</p>
+            <div class="kf">
+              <p><b>−29%</b><span>people leaving during sign-up</span></p>
+              <p><b>+30%</b><span>faster to finish</span></p>
+              <p><b>20+</b><span>usability sessions</span></p>
+            </div>
+          </div>
+          <div class="stw">
+            <div class="stage">
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/rf3-lvn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Pictures, not text. Quicker to see than to read."
+                /></span>
+                <figcaption><b>Pictures, not text</b>Quicker to see than to read.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/rf3-n1.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A calm welcome. Four slides. There used to be ten."
+                /></span>
+                <figcaption><b>A calm welcome</b>Four slides. There used to be ten.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/rf3-wkn2.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Type the number. No more fighting with a slider."
+                /></span>
+                <figcaption><b>Type the number</b>No more fighting with a slider.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/rf3-yrn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Something to look forward to. What a year with less alcohol could bring."
+                /></span>
+                <figcaption>
+                  <b>Something to look forward to</b>What a year with less alcohol could bring.
+                </figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/rf3-q3.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1516"
+                    alt="One question at a time. And you always see how far you are."
+                /></span>
+                <figcaption><b>One question at a time</b>And you always see how far you are.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="sheet">
+      <div class="tocw"></div>
+      <section class="gl" id="overview" data-n="Overview">
+        <div class="w">
+          <div class="g3">
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"
+                  /></svg
+              ></span>
+              <h2>Problem</h2>
+              <p>
+                Before the app could help, it asked about 30 screens of questions. People got lost, tired, and
+                left.
+              </p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M40,184h64v24a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8ZM208,40H160a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V48A8,8,0,0,0,208,40Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M208,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H160V176h24a8,8,0,0,0,0-16H160V136h24a8,8,0,0,0,0-16H160V96h24a8,8,0,0,0,0-16H160V48h48V208ZM77.66,26.34a8,8,0,0,0-11.32,0l-32,32A8,8,0,0,0,32,64V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V64a8,8,0,0,0-2.34-5.66ZM48,176V80H64v96ZM80,80H96v96H80ZM72,43.31,92.69,64H51.31ZM48,208V192H96v16Z"
+                  /></svg
+              ></span>
+              <h2>What I did</h2>
+              <p>I watched people use it, found where they got stuck, and redesigned those screens.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg
+              ></span>
+              <h2>Result</h2>
+              <p>About 29% fewer people leave, and the ones who stay finish about 30% faster.</p>
+            </div>
+          </div>
+          <dl class="fx" style="--n: 4">
+            <div>
+              <dt>Role</dt>
+              <dd>UX/UI designer</dd>
+            </div>
+            <div>
+              <dt>Feature timeline</dt>
+              <dd>3 weeks / 4 months</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>A design manager and two engineers</dd>
+            </div>
+            <div>
+              <dt>Scope</dt>
+              <dd>Onboarding, from hello to the plan</dd>
+            </div>
+          </dl>
+          <ol class="po" style="--n: 4">
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M104,168a40,40,0,1,1-40-40A40,40,0,0,1,104,168Zm88-40a40,40,0,1,0,40,40A40,40,0,0,0,192,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"
+                  /></svg></span
+              ><b>Watch</b><span>20+ usability sessions</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2" />
+                  <path
+                    d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"
+                  /></svg></span
+              ><b>Map</b><span>One line for how people felt</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M128,48,68.32,70.38a8,8,0,0,0-5.08,6.17L40,216l139.45-23.24a8,8,0,0,0,6.17-5.08L208,128Zm-4,104a20,20,0,1,1,20-20A20,20,0,0,1,124,152Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"
+                  /></svg></span
+              ><b>Redesign</b><span>Intro, questions, reward, plan</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M167.18,140.82,94.77,213.23a36.77,36.77,0,0,1-52,0h0a36.77,36.77,0,0,1,0-52l30-30c9.37-3.65,25.78-6.36,47.18,4.82S157.81,144.47,167.18,140.82Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z"
+                  /></svg></span
+              ><b>Compare</b><span>Old and new, side by side</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="s" id="problem" data-n="Problem">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"
+                  /></svg></span
+              >Problem
+            </div>
+            <div>
+              <h2>Day one, step&nbsp;5&nbsp;of&nbsp;9, and already tired</h2>
+              <p>People came to change a habit. First they had to get through about 30 screens.</p>
+            </div>
+          </div>
+          <figure class="fg" style="margin-top: 44px">
+            <span class="im bd wd1" data-z
+              ><img
+                src="/site/img/rf-comic.webp"
+                loading="lazy"
+                decoding="async"
+                width="1500"
+                height="346"
+                alt="How a good intention ends, in four drawings." /></span
+            ><span class="im bd ph2" data-z
+              ><img
+                src="/site/img/rf3-comicm.webp"
+                loading="lazy"
+                decoding="async"
+                width="770"
+                height="712"
+                alt="How a good intention ends, in four drawings."
+            /></span>
+            <figcaption>How a good intention ends, in four drawings.</figcaption>
+          </figure>
+          <div class="mt"></div>
+          <div class="in" style="--n: 3">
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"
+                  /></svg
+              ></span>
+              <h4>Unclear value</h4>
+              <p>People couldn’t tell what they would get for all those answers.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M240,112l-33.62,37.35a8,8,0,0,1-5.94,2.65H40a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H200.44a8,8,0,0,1,5.94,2.65Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M246,106.65,212.33,69.3A16,16,0,0,0,200.44,64H136V32a8,8,0,0,0-16,0V64H40A16,16,0,0,0,24,80v64a16,16,0,0,0,16,16h80v64a8,8,0,0,0,16,0V160h64.44a16,16,0,0,0,11.89-5.3L246,117.35A8,8,0,0,0,246,106.65ZM200.44,144H40V80H200.44l28.8,32Z"
+                  /></svg
+              ></span>
+              <h4>No guidance</h4>
+              <p>Some questions didn’t say what they meant.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M180.92,88,128,128,74.67,88Z" opacity="0.2" />
+                  <path
+                    d="M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.59A16.09,16.09,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z"
+                  /></svg
+              ></span>
+              <h4>No end in sight</h4>
+              <p>The bar moved, but nobody knew how much was left.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="research" data-n="Research">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M104,168a40,40,0,1,1-40-40A40,40,0,0,1,104,168Zm88-40a40,40,0,1,0,40,40A40,40,0,0,0,192,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M237.2,151.87v0a47.1,47.1,0,0,0-2.35-5.45L193.26,51.8a7.82,7.82,0,0,0-1.66-2.44,32,32,0,0,0-45.26,0A8,8,0,0,0,144,55V80H112V55a8,8,0,0,0-2.34-5.66,32,32,0,0,0-45.26,0,7.82,7.82,0,0,0-1.66,2.44L21.15,146.4a47.1,47.1,0,0,0-2.35,5.45v0A48,48,0,1,0,112,168V96h32v72a48,48,0,1,0,93.2-16.13ZM76.71,59.75a16,16,0,0,1,19.29-1v73.51a47.9,47.9,0,0,0-46.79-9.92ZM64,200a32,32,0,1,1,32-32A32,32,0,0,1,64,200ZM160,58.74a16,16,0,0,1,19.29,1l27.5,62.58A47.9,47.9,0,0,0,160,132.25ZM192,200a32,32,0,1,1,32-32A32,32,0,0,1,192,200Z"
+                  /></svg></span
+              >Research
+            </div>
+            <div>
+              <h2>I watched where people got lost</h2>
+              <p>More than 20 usability sessions, drawn as one line. Green is happy, red is lost.</p>
+            </div>
+          </div>
+          <figure class="fg" style="margin-top: 40px">
+            <span class="im" data-z
+              ><img
+                src="/site/img/rf3-jm.webp"
+                loading="lazy"
+                decoding="async"
+                width="2600"
+                height="364"
+                alt="The journey map: every old screen in order, with how people felt. Click to look closer."
+            /></span>
+            <figcaption>
+              The journey map: every old screen in order, with how people felt. Click to look closer.
+            </figcaption>
+          </figure>
+          <div class="sub">
+            <h3>Three of the lowest points, in people’s own words</h3>
+            <ul class="mom">
+              <li>
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/rf3-lvo.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1521"
+                    alt="The old screen: Where do you live?"
+                /></span>
+                <div>
+                  <h4><span class="em">🤔</span>Where do you live?</h4>
+                  <p class="bub">“I kind of know what suburbs and country are, but I’m not sure.”</p>
+                  <p class="bub">“Which one I should pick?”</p>
+                </div>
+              </li>
+              <li>
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/rf3-wko.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1521"
+                    alt="The old screen: A typical week"
+                /></span>
+                <div>
+                  <h4><span class="em">😵‍💫</span>A typical week</h4>
+                  <p class="bub">“What is ‘drinks’? Number of drinks, or times I drink?”</p>
+                  <p class="bub">“What is the unit?”</p>
+                </div>
+              </li>
+              <li>
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/rf3-yro.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1521"
+                    alt="The old screen: Your year ahead"
+                /></span>
+                <div>
+                  <h4><span class="em">🤨</span>Your year ahead</h4>
+                  <p class="bub">“What does ‘empty calories saved’ mean?”</p>
+                  <p class="bub">“What does ‘REM cycles added’ mean?”</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="s t" id="people" data-n="Persona">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"
+                  /></svg></span
+              >Persona
+            </div>
+            <div>
+              <h2>Benny just decided to drink less</h2>
+              <p>That feeling doesn’t last long. The first run has to be quick.</p>
+            </div>
+          </div>
+          <div class="pe one" style="--n: 1">
+            <article>
+              <div class="pic" style="--pb: #f8bfb3">
+                <img
+                  src="/site/img/rf3-benny.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="480"
+                  height="480"
+                  alt="Benny, 35, married"
+                />
+              </div>
+              <div class="tx">
+                <div>
+                  <h3 class="nm">Benny</h3>
+                  <p>35, married</p>
+                </div>
+                <div class="two">
+                  <div>
+                    <h4>What makes it hard</h4>
+                    <ul class="li no">
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                        ><span>Friends and colleagues who drink</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                        ><span>Alcohol to unwind after a stressful day</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>What she wants</h4>
+                    <ul class="li ye">
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>Drink less each week</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>Feel healthier</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>Have more energy for work and life</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="fixes" data-n="Fixes">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M176,112,74.34,213.66a8,8,0,0,1-11.31,0L42.34,193a8,8,0,0,1,0-11.31L144,80Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M248,152a8,8,0,0,1-8,8H224v16a8,8,0,0,1-16,0V160H192a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,248,152ZM56,72H72V88a8,8,0,0,0,16,0V72h16a8,8,0,0,0,0-16H88V40a8,8,0,0,0-16,0V56H56a8,8,0,0,0,0,16ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80Zm-54.63,32L144,91.31l-96,96L68.68,208ZM208,68.69,187.31,48l-32,32L176,100.69Z"
+                  /></svg></span
+              >Redesign
+            </div>
+            <div><h2>Four fixes, and what each one changed</h2></div>
+          </div>
+          <div class="sub s1">
+            <h3>1. The intro: ten screens became four</h3>
+            <p>Same facts, less reading.</p>
+            <div class="ten">
+              <div>
+                <span class="tg no"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  >Before: 10 screens</span
+                >
+                <div class="r10">
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o1.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 1 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o2.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 2 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o3.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 3 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o4.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 4 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o5.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 5 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o6.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 6 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o7.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 7 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o8.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 8 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o9.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 9 of 10"
+                    /></span>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-o10.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="520"
+                        height="1130"
+                        alt="Old intro, screen 10 of 10"
+                    /></span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="tg ye"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  >After: 4 screens</span
+                >
+                <div class="r4">
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-n1.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="700"
+                        height="1515"
+                        alt="New intro, screen 1 of 4: What it is"
+                    /></span>
+                    <p>What it is</p>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-n2.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="700"
+                        height="1515"
+                        alt="New intro, screen 2 of 4: Why it works"
+                    /></span>
+                    <p>Why it works</p>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-n3.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="700"
+                        height="1515"
+                        alt="New intro, screen 3 of 4: What you get"
+                    /></span>
+                    <p>What you get</p>
+                  </div>
+                  <div class="fg">
+                    <span class="pf" data-z
+                      ><img
+                        src="/site/img/rf3-n4.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="700"
+                        height="1515"
+                        alt="New intro, screen 4 of 4: Who uses it"
+                    /></span>
+                    <p>Who uses it</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>2. “Where do you live?” became a picture</h3>
+            <div class="cmp">
+              <div class="nt3">
+                <span class="tg no"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  >Before</span
+                >
+                <ul class="li no">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>Five lines to read before you can answer</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>Gray boxes that look switched off</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>Nothing helps you choose</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="f1">
+                <div class="fg sh">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-lvo.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1521"
+                      alt="Before: where do you live, with a paragraph and gray buttons"
+                  /></span>
+                </div>
+              </div>
+              <span class="ar"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15M13 6l6 6-6 6" /></svg
+              ></span>
+              <div class="f2">
+                <div class="fg">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-lvn.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1515"
+                      alt="After: where do you live, with three pictures"
+                  /></span>
+                </div>
+              </div>
+              <div class="nt3">
+                <span class="tg ye"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  >After</span
+                >
+                <ul class="li ye">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>One line, one question</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>A picture for every answer</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>Your choice lights up</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>3. Sliders became a number pad</h3>
+            <div class="cmp">
+              <div class="nt3">
+                <span class="tg no"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  >Before</span
+                >
+                <ul class="li no">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>Hard to land on the right number</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>“Drinks” could mean anything</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="f1">
+                <div class="fg sh">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-wko.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1521"
+                      alt="Before: two sliders"
+                  /></span>
+                </div>
+              </div>
+              <span class="ar"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15M13 6l6 6-6 6" /></svg
+              ></span>
+              <div class="f2">
+                <div class="fg">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-wkn2.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1515"
+                      alt="After: two fields and a number pad"
+                  /></span>
+                </div>
+              </div>
+              <div class="nt3">
+                <span class="tg ye"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  >After</span
+                >
+                <ul class="li ye">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>Type it and move on</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>It says “Number of drinks, per week”</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>A thick bar shows how far you are</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>4. The reward says what it means</h3>
+            <div class="cmp">
+              <div class="nt3">
+                <span class="tg no"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  >Before</span
+                >
+                <ul class="li no">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>“REM cycles added”? “Empty calories saved”?</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                    ><span>Three numbers with no unit</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="f1">
+                <div class="fg sh">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-yro.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1521"
+                      alt="Before: three numbers"
+                  /></span>
+                </div>
+              </div>
+              <span class="ar"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15M13 6l6 6-6 6" /></svg
+              ></span>
+              <div class="f2">
+                <div class="fg">
+                  <span class="pf" data-z
+                    ><img
+                      src="/site/img/rf3-yrn.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="700"
+                      height="1515"
+                      alt="After: three numbers with pictures"
+                  /></span>
+                </div>
+              </div>
+              <div class="nt3">
+                <span class="tg ye"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  >After</span
+                >
+                <ul class="li ye">
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>Every number has a picture</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>An arrow shows if it goes up or down</span>
+                  </li>
+                  <li>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.800"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                    ><span>It feels like a celebration</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dec">
+            <span class="ic"
+              ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M208,104a79.86,79.86,0,0,1-30.59,62.92A24.29,24.29,0,0,0,168,186v6a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-6a24.11,24.11,0,0,0-9.3-19A79.87,79.87,0,0,1,48,104.45C47.76,61.09,82.72,25,126.07,24A80,80,0,0,1,208,104Z"
+                  opacity="0.2"
+                />
+                <path
+                  d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"
+                /></svg
+            ></span>
+            <p><b>Decision</b>Every screen does one thing. If a sentence isn’t needed to answer, it goes.</p>
+          </div>
+        </div>
+      </section>
+      <section class="s t" id="explore" data-n="Ideas">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,127.17a96.48,96.48,0,0,1-2.39,22.18A24,24,0,0,1,198.21,168H152a24,24,0,0,0-24,24,24,24,0,0,1-32,22.61C58.73,201.44,32,169.81,32,128a96,96,0,0,1,95-96C179.84,31.47,223.55,74.35,224,127.17Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"
+                  /></svg></span
+              >Ideas
+            </div>
+            <div>
+              <h2>Five brains, one first impression</h2>
+              <p>
+                The first picture had to feel scientific and friendly at the same time. I chose the light line
+                drawing.
+              </p>
+            </div>
+          </div>
+          <figure class="fg" style="margin-top: 40px">
+            <span class="im bd" data-z
+              ><img
+                src="/site/img/rf3-brain.webp"
+                loading="lazy"
+                decoding="async"
+                width="1700"
+                height="750"
+                alt="The five versions I tried for the welcome screen."
+            /></span>
+            <figcaption>The five versions I tried for the welcome screen.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="s k" id="final" data-n="Final design">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"
+                  /></svg></span
+              >Final design
+            </div>
+            <div><h2>One question, one answer, next</h2></div>
+          </div>
+          <div class="fm" data-ms="3000">
+            <div class="scr">
+              <span class="pf"
+                ><span class="stk"
+                  ><img
+                    src="/site/img/rf3-n1.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A calm welcome. Four short slides, and you can log in any time." /><img
+                    src="/site/img/rf3-q3.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1516"
+                    alt="Pictures you can tap. No reading twice." /><img
+                    src="/site/img/rf3-q6.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1516"
+                    alt="Ask why, not only what. You can pick up to three reasons." /><img
+                    src="/site/img/rf3-lvn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="One line per question. The bar at the top always moves." /><img
+                    src="/site/img/rf3-wkn2.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Type the number. Clear unit, clear total." /><img
+                    src="/site/img/rf3-yrn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Something good comes back. What a year could look like." /><img
+                    src="/site/img/rf3-plnf.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Your plan. Five short lines, on one page." /></span
+              ></span>
+            </div>
+            <ol>
+              <li>
+                <button>
+                  <i>1</i
+                  ><span
+                    ><b>A calm welcome</b><span>Four short slides, and you can log in any time.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>2</i
+                  ><span
+                    ><b>Pictures you can tap</b><span>No reading twice.</span><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>3</i
+                  ><span
+                    ><b>Ask why, not only what</b><span>You can pick up to three reasons.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>4</i
+                  ><span
+                    ><b>One line per question</b><span>The bar at the top always moves.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>5</i
+                  ><span
+                    ><b>Type the number</b><span>Clear unit, clear total.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>6</i
+                  ><span
+                    ><b>Something good comes back</b><span>What a year could look like.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>7</i
+                  ><span
+                    ><b>Your plan</b><span>Five short lines, on one page.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="results" data-n="Results">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg></span
+              >Results
+            </div>
+            <div><h2>More people reached the part that helps</h2></div>
+          </div>
+          <div class="nu" style="--n: 3">
+            <div>
+              <b>−29%</b>
+              <p>people leaving during sign-up, about</p>
+            </div>
+            <div>
+              <b>+30%</b>
+              <p>faster to finish, about</p>
+            </div>
+            <div>
+              <b>20+</b>
+              <p>usability sessions behind the changes</p>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>What I learned</h3>
+            <ul class="le" style="--n: 3">
+              <li><b>Sell the change, not the app</b>People want a better life. They don’t want features.</li>
+              <li><b>Feelings are data</b>A mood line showed me what a drop-off number never could.</li>
+              <li><b>Short beats clever</b>Most fixes were things I took away.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <a class="nx"></a>
+    <footer class="end">
+      <div class="w">
+        <h2>Want to talk about this one?</h2>
+        <div class="a">
+          <a class="btn" href="mailto:senhuang.cai9h@gmail.com">senhuang.cai9h@gmail.com</a
+          ><button class="btn l" data-copy>Copy email</button><a class="btn l" href="./#work">All projects</a>
+        </div>
+      </div>
+    </footer>
+
+    
+    
+  </body>
+</html>

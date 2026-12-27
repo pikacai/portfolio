@@ -1,0 +1,1 @@
+{const t="G-Y7MNFH8R9F";window.dataLayer=window.dataLayer||[],window.gtag=function(){window.dataLayer.push(arguments)},window.gtag("js",new Date),window.gtag("config",t);const a=document.createElement("script");a.async=!0,a.src="https://www.googletagmanager.com/gtag/js?id="+t,document.head.append(a)}

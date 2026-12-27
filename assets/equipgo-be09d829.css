@@ -1,0 +1,1 @@
+body{--c: #d9141e;--t: #fdeeee;--d: #b80f18;--fc: #fff}.duo2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:72px;align-items:center;margin-top:36px}.duo2 p{font-size:20px;line-height:1.42;max-width:26em}@media (max-width: 900px){.duo2{grid-template-columns:minmax(0,1fr);gap:36px}.duo2>.fg{width:min(74vw,276px);margin:auto}}

@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jukebox, a case study by Pika Cai</title>
+    <meta
+      name="description"
+      content="Buy a share of a song, and get paid when it plays. Research, buy and follow it in one app."
+    />
+    <meta property="og:title" content="Jukebox, a case study by Pika Cai" />
+    <meta
+      property="og:description"
+      content="Buy a share of a song, and get paid when it plays. Research, buy and follow it in one app."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pikacai.com/jukebox.html" />
+    <meta property="og:image" content="https://pikacai.com/site/og/jukebox.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/apple.png" />
+    
+    
+    
+    <script type="module" crossorigin src="/assets/jukebox-b0bdd0c6.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-3cfb730f.js">
+    <link rel="modulepreload" crossorigin href="/assets/sound-249e3c4f.js">
+    <link rel="modulepreload" crossorigin href="/assets/images-60fb060c.js">
+    <link rel="modulepreload" crossorigin href="/assets/projects-7a43dfb7.js">
+    <link rel="modulepreload" crossorigin href="/assets/case-67dcadc8.js">
+    <link rel="modulepreload" crossorigin href="/assets/analytics-4114ff60.js">
+    <link rel="stylesheet" href="/assets/sound-1b1f88c9.css">
+    <link rel="stylesheet" href="/assets/case-e31abafc.css">
+    <link rel="stylesheet" href="/assets/jukebox-95bc4875.css">
+  </head>
+  <body data-case="jk">
+    <header class="st">
+      <div class="w">
+        <nav class="nav"><a class="br" href="./"
+  ><svg viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="var(--nb,#0E1330)" />
+    <g
+      transform="translate(7.200 7.200) scale(.225)"
+      fill="none"
+      stroke="var(--nf,#fff)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M30 80V34a8 8 0 0 1 8-8h14a19 19 0 0 1 0 38H40" stroke-width="11" />
+      <path d="M45 80V50a3 3 0 0 1 3-3h3a8 8 0 0 0 0-16" stroke-width="8" opacity=".85" />
+    </g></svg
+  >Pika Cai</a
+><a href="./#work">Work</a><a href="about.html">About</a><a href="photographer.html">Photographer</a
+><a href="resume.html">Résumé</a><a href="mailto:senhuang.cai9h@gmail.com">Email me</a>
+</nav>
+        <div class="top">
+          <div>
+            <h1>
+              <svg class="mk3" viewBox="0 0 75 94" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8.700 0H17.300V94H0V70.500H8.700zM37.500 0H46.100V94H28.800V47H37.500zM66.400 0H75V94H57.700V23.400H66.400z"
+                /></svg
+              >Jukebox
+            </h1>
+            <p class="one">
+              Buy a share of a song, and get paid when it plays. Research, buy and follow it in one app.
+            </p>
+            <div class="kf">
+              <p><b>1 app</b><span>to research, buy and follow</span></p>
+              <p><b>9</b><span>finance apps compared</span></p>
+              <p><b>2 sizes</b><span>phone and desktop</span></p>
+            </div>
+          </div>
+          <div class="stw">
+            <div class="stage">
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/jk3-song.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A song, with its numbers. How often it plays, what it earns, and one button to buy."
+                /></span>
+                <figcaption>
+                  <b>A song, with its numbers</b>How often it plays, what it earns, and one button to buy.
+                </figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/jk3-buy.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Pick an amount. It tells you how many shares that is."
+                /></span>
+                <figcaption><b>Pick an amount</b>It tells you how many shares that is.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/jk3-w4.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Watch a few songs. Your own lists, with the price of each."
+                /></span>
+                <figcaption><b>Watch a few songs</b>Your own lists, with the price of each.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/jk3-earn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="What’s coming. What each song could pay you next."
+                /></span>
+                <figcaption><b>What’s coming</b>What each song could pay you next.</figcaption>
+              </figure>
+              <figure>
+                <span class="pf"
+                  ><img
+                    src="/site/img/jk3-disc.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Find a song. New songs and big movers."
+                /></span>
+                <figcaption><b>Find a song</b>New songs and big movers.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="sheet">
+      <div class="tocw"></div>
+      <section class="gl" id="overview" data-n="Overview">
+        <div class="w">
+          <div class="g3">
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"
+                  /></svg
+              ></span>
+              <h2>Problem</h2>
+              <p>
+                You had to research a song in one place and buy it in another. The charts didn’t explain
+                themselves.
+              </p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M40,184h64v24a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8ZM208,40H160a8,8,0,0,0-8,8V208a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V48A8,8,0,0,0,208,40Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M208,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H160V176h24a8,8,0,0,0,0-16H160V136h24a8,8,0,0,0,0-16H160V96h24a8,8,0,0,0,0-16H160V48h48V208ZM77.66,26.34a8,8,0,0,0-11.32,0l-32,32A8,8,0,0,0,32,64V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V64a8,8,0,0,0-2.34-5.66ZM48,176V80H64v96ZM80,80H96v96H80ZM72,43.31,92.69,64H51.31ZM48,208V192H96v16Z"
+                  /></svg
+              ></span>
+              <h2>What I did</h2>
+              <p>I designed how you find a song, read its numbers, buy a share and follow what it earns.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg
+              ></span>
+              <h2>Result</h2>
+              <p>One app for all of it, on phone and desktop, with every rule about your money said early.</p>
+            </div>
+          </div>
+          <dl class="fx" style="--n: 4">
+            <div>
+              <dt>Role</dt>
+              <dd>Product designer</dd>
+            </div>
+            <div>
+              <dt>Scope</dt>
+              <dd>Discover, song page, buying, portfolio, watchlists, cash</dd>
+            </div>
+            <div>
+              <dt>Platforms</dt>
+              <dd>Phone and desktop</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma</dd>
+            </div>
+          </dl>
+          <ol class="po" style="--n: 5">
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2" />
+                  <path
+                    d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
+                  /></svg></span
+              ><b>Research</b><span>Four trading apps, one song</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"
+                  /></svg></span
+              ><b>Compare</b><span>Nine finance apps</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"
+                  /></svg></span
+              ><b>Define</b><span>Sarah, who trusts numbers</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M128,48,68.32,70.38a8,8,0,0,0-5.08,6.17L40,216l139.45-23.24a8,8,0,0,0,6.17-5.08L208,128Zm-4,104a20,20,0,1,1,20-20A20,20,0,0,1,124,152Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M248,92.68a15.86,15.86,0,0,0-4.69-11.31L174.63,12.68a16,16,0,0,0-22.63,0L123.57,41.11l-58,21.77A16.06,16.06,0,0,0,55.35,75.23L32.11,214.68A8,8,0,0,0,40,224a8.4,8.4,0,0,0,1.32-.11l139.44-23.24a16,16,0,0,0,12.35-10.17l21.77-58L243.31,104A15.87,15.87,0,0,0,248,92.68Zm-69.87,92.19L63.32,204l47.37-47.37a28,28,0,1,0-11.32-11.32L52,192.7,71.13,77.86,126,57.29,198.7,130ZM112,132a12,12,0,1,1,12,12A12,12,0,0,1,112,132Zm96-15.32L139.31,48l24-24L232,92.68Z"
+                  /></svg></span
+              ><b>Design</b><span>Phone and desktop together</span>
+            </li>
+            <li>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M40.2,95.8a28,28,0,1,1,39.6,0A28,28,0,0,1,40.2,95.8Zm0,64.4a28,28,0,1,0,39.6,0A28,28,0,0,0,40.2,160.2Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.73,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z"
+                  /></svg></span
+              ><b>Cut</b><span>First version to final</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="s" id="problem" data-n="Problem">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2" />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"
+                  /></svg></span
+              >Problem
+            </div>
+            <div>
+              <h2>Buying a piece of a song felt like homework</h2>
+              <p>
+                When a song plays, the people who own a share of it get paid. But finding and buying that
+                share was hard.
+              </p>
+            </div>
+          </div>
+          <div class="in" style="--n: 3">
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,56V168a8,8,0,0,1-8,8H192V88a8,8,0,0,0-8-8H64V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88H184v16H40ZM184,200H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"
+                  /></svg
+              ></span>
+              <h4>No single place</h4>
+              <p>Research here, buy over there, and try to remember it all.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2" />
+                  <path
+                    d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"
+                  /></svg
+              ></span>
+              <h4>Charts without a story</h4>
+              <p>Lines go up and down. Nobody says why.</p>
+            </div>
+            <div>
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M224,56V200a16,16,0,0,1-16,16H48V40H208A16,16,0,0,1,224,56Z" opacity="0.2" />
+                  <path
+                    d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"
+                  /></svg
+              ></span>
+              <h4>No clear way out</h4>
+              <p>“Can I sell it later?” is the first question, and the hardest answer to find.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="research" data-n="Research">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z" opacity="0.2" />
+                  <path
+                    d="M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
+                  /></svg></span
+              >Research
+            </div>
+            <div>
+              <h2>The buy button is always under your thumb</h2>
+              <p>
+                I looked at one song in four trading apps. People already know where to tap, so I put mine in
+                the same place.
+              </p>
+            </div>
+          </div>
+          <div class="aps">
+            <div class="">
+              <div class="fg">
+                <span class="im" data-z
+                  ><img
+                    src="/site/img/jk3-fidelity.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="321"
+                    height="661"
+                    alt="Fidelity, showing the song Snooze, with the buy button marked" /></span
+                ><i style="left: 9.5%; top: 86.4%; width: 82%; height: 7.2%"></i>
+              </div>
+              <h4>Fidelity</h4>
+            </div>
+            <div class="">
+              <div class="fg">
+                <span class="im" data-z
+                  ><img
+                    src="/site/img/jk3-robinhood.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="321"
+                    height="661"
+                    alt="Robinhood, showing the song Snooze, with the buy button marked" /></span
+                ><i style="left: 47%; top: 80.4%; width: 43%; height: 7.4%"></i>
+              </div>
+              <h4>Robinhood</h4>
+            </div>
+            <div class="">
+              <div class="fg">
+                <span class="im" data-z
+                  ><img
+                    src="/site/img/jk3-webull.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="321"
+                    height="661"
+                    alt="Webull, showing the song Snooze, with the buy button marked" /></span
+                ><i style="left: 8.5%; top: 85.6%; width: 49%; height: 7.4%"></i>
+              </div>
+              <h4>Webull</h4>
+            </div>
+            <div class="">
+              <div class="fg">
+                <span class="im" data-z
+                  ><img
+                    src="/site/img/jk3-etoro.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="321"
+                    height="661"
+                    alt="eToro, showing the song Snooze, with the buy button marked" /></span
+                ><i style="left: 66%; top: 80.4%; width: 27%; height: 7.4%"></i>
+              </div>
+              <h4>eToro</h4>
+            </div>
+            <div class="me">
+              <div class="fg">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-song.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Jukebox, showing the song Snooze, with the buy button marked" /></span
+                ><i style="left: 11.5%; top: 81.4%; width: 38%; height: 7.2%"></i>
+              </div>
+              <h4>Jukebox</h4>
+            </div>
+          </div>
+          <div class="dec">
+            <span class="ic"
+              ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M208,104a79.86,79.86,0,0,1-30.59,62.92A24.29,24.29,0,0,0,168,186v6a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-6a24.11,24.11,0,0,0-9.3-19A79.87,79.87,0,0,1,48,104.45C47.76,61.09,82.72,25,126.07,24A80,80,0,0,1,208,104Z"
+                  opacity="0.2"
+                />
+                <path
+                  d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"
+                /></svg
+            ></span>
+            <p><b>Decision</b>Don’t make people learn a new place for the most important button.</p>
+          </div>
+          <div class="sub">
+            <h3>Then I compared nine finance apps</h3>
+            <p>They all looked different, and they all did the same three jobs.</p>
+            <div class="in" style="--n: 3">
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M224,80V192a8,8,0,0,1-8,8H56a16,16,0,0,1-16-16V56A16,16,0,0,0,56,72H216A8,8,0,0,1,224,80Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"
+                    /></svg
+                ></span>
+                <h4>Show what I own</h4>
+                <p>And what it’s worth today.</p>
+              </div>
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M232,56v64L168,56Z" opacity="0.2" />
+                    <path
+                      d="M232,48H168a8,8,0,0,0-5.66,13.66L188.69,88,136,140.69l-34.34-34.35a8,8,0,0,0-11.32,0l-72,72a8,8,0,0,0,11.32,11.32L96,123.31l34.34,34.35a8,8,0,0,0,11.32,0L200,99.31l26.34,26.35A8,8,0,0,0,240,120V56A8,8,0,0,0,232,48Zm-8,52.69L187.31,64H224Z"
+                    /></svg
+                ></span>
+                <h4>Help me spot a trend</h4>
+                <p>Or a risk, before it’s in the news.</p>
+              </div>
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"
+                    /></svg
+                ></span>
+                <h4>Let me decide</h4>
+                <p>With numbers that are clear and up to date.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s t" id="people" data-n="Persona">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"
+                  /></svg></span
+              >Persona
+            </div>
+            <div><h2>Sarah trusts numbers first</h2></div>
+          </div>
+          <div class="pe one" style="--n: 1">
+            <article>
+              <div class="pic" style="--pb: #bfd8ff">
+                <img
+                  src="/site/img/p-sarahT.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="560"
+                  height="469"
+                  alt="Sarah, 45, works in finance"
+                /><span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2" />
+                    <path
+                      d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"
+                    /></svg
+                ></span>
+              </div>
+              <div class="tx">
+                <div>
+                  <h3 class="nm">Sarah</h3>
+                  <p>45, works in finance</p>
+                </div>
+                <p class="q">“I want to see the numbers and know exactly what I’m investing in.”</p>
+                <div class="two">
+                  <div>
+                    <h4>Gets in the way</h4>
+                    <ul class="li no">
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                        ><span>She worries she can’t sell easily</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                        ><span>Visuals that hide more than they show</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                        ><span>Research and buying in different places</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Needs</h4>
+                    <ul class="li ye">
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>See what a song earned, and could earn</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>Spot trends and risks early</span>
+                      </li>
+                      <li>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.800"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                        ><span>Decide with facts</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="s" id="decisions" data-n="Decisions">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"
+                  /></svg></span
+              >Decisions
+            </div>
+            <div>
+              <h2>What I cut matters as much as what I kept</h2>
+              <p>The same portfolio page, first version and final version.</p>
+            </div>
+          </div>
+          <div class="vv">
+            <figure class="fg">
+              <span class="bf" data-z
+                ><img
+                  src="/site/img/jk3-v1w.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="2455"
+                  alt="First version. Cards, banners and a long list of things to do."
+              /></span>
+              <figcaption><b>First version</b>Cards, banners and a long list of things to do.</figcaption>
+            </figure>
+            <span class="ar"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15M13 6l6 6-6 6" /></svg
+            ></span>
+            <figure class="fg">
+              <span class="bf" data-z
+                ><img
+                  src="/site/img/jk3-neww.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="3113"
+                  alt="Final version. Her songs come first, in one table she can compare."
+              /></span>
+              <figcaption><b>Final version</b>Her songs come first, in one table she can compare.</figcaption>
+            </figure>
+          </div>
+          <div class="ws">
+            <div>
+              <span class="tg no"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.800"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                >Cut or moved down</span
+              >
+              <ul class="li no">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  ><span>The lesson banner that sat above her songs</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" /></svg
+                  ><span>Watchlist cards that pushed the news off the page</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <span class="tg ye"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.800"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                >Kept or added</span
+              >
+              <ul class="li ye">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>The total first, then every song in a table</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>Ten songs a page, so nothing feels hidden</span>
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.800"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.500l4.500 4.500L19 7.500" /></svg
+                  ><span>One box on the right for money in and out</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>Say the rule before it hurts</h3>
+            <p>People forgive a limit. They don’t forgive finding out at the last step.</p>
+            <div class="ru">
+              <figure class="fg">
+                <span class="im bd" data-z
+                  ><img
+                    src="/site/img/jk3-min.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="461"
+                    height="948"
+                    alt="You need at least $500. The screen says so while you type, not after you press the button."
+                /></span>
+                <figcaption>
+                  <b>You need at least $500</b>The screen says so while you type, not after you press the
+                  button.
+                </figcaption>
+              </figure>
+              <figure class="fg">
+                <span class="im bd" data-z
+                  ><img
+                    src="/site/img/jk3-tr.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="461"
+                    height="839"
+                    alt="You need $25 to take money out. The button stays off until the amount works."
+                /></span>
+                <figcaption>
+                  <b>You need $25 to take money out</b>The button stays off until the amount works.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s k" id="final" data-n="Final design">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"
+                  /></svg></span
+              >Final design
+            </div>
+            <div><h2>From a song you love to a line in your portfolio</h2></div>
+          </div>
+          <div class="fm" data-ms="3000">
+            <div class="scr">
+              <span class="pf"
+                ><span class="stk"
+                  ><img
+                    src="/site/img/jk3-disc.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Find a song. New songs and big movers, with the yearly yield on every card." /><img
+                    src="/site/img/jk3-song.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="See if it’s any good. How often it plays, and what it earns, over time." /><img
+                    src="/site/img/jk3-buy.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Buy a share. Pick an amount. It tells you how many shares that is." /><img
+                    src="/site/img/jk3-earn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="See what’s coming. What each song could pay you next." /></span
+              ></span>
+            </div>
+            <ol>
+              <li>
+                <button>
+                  <i>1</i
+                  ><span
+                    ><b>Find a song</b
+                    ><span>New songs and big movers, with the yearly yield on every card.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>2</i
+                  ><span
+                    ><b>See if it’s any good</b><span>How often it plays, and what it earns, over time.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>3</i
+                  ><span
+                    ><b>Buy a share</b><span>Pick an amount. It tells you how many shares that is.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+              <li>
+                <button>
+                  <i>4</i
+                  ><span
+                    ><b>See what’s coming</b><span>What each song could pay you next.</span
+                    ><span class="bar1"><i></i></span
+                  ></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+          <div class="sub">
+            <h3>The same product on a computer</h3>
+            <div class="fm wd" data-ms="3400">
+              <div class="scr">
+                <span class="bf"
+                  ><span class="stk"
+                    ><img
+                      src="/site/img/jk3-discw.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1600"
+                      height="1100"
+                      alt="Discover. Songs on the left. The order box never leaves the right side." /><img
+                      src="/site/img/jk3-offerw.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1600"
+                      height="1100"
+                      alt="All songs in one table. Price, yield and plays, ready to compare." /><img
+                      src="/site/img/jk3-wlw.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1600"
+                      height="1100"
+                      alt="A watchlist, opened. Three songs, with a small chart for each." /></span
+                ></span>
+              </div>
+              <ol>
+                <li>
+                  <button>
+                    <i>1</i
+                    ><span
+                      ><b>Discover</b
+                      ><span>Songs on the left. The order box never leaves the right side.</span
+                      ><span class="bar1"><i></i></span
+                    ></span>
+                  </button>
+                </li>
+                <li>
+                  <button>
+                    <i>2</i
+                    ><span
+                      ><b>All songs in one table</b><span>Price, yield and plays, ready to compare.</span
+                      ><span class="bar1"><i></i></span
+                    ></span>
+                  </button>
+                </li>
+                <li>
+                  <button>
+                    <i>3</i
+                    ><span
+                      ><b>A watchlist, opened</b><span>Three songs, with a small chart for each.</span
+                      ><span class="bar1"><i></i></span
+                    ></span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s t" id="watch" data-n="Watchlists">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M240,144c0,32-48,56-48,56s-48-24-48-56a24,24,0,0,1,48,0,24,24,0,0,1,48,0Z"
+                    opacity="0.2"
+                  />
+                  <path
+                    d="M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64Zm8,72h64a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm80,48H40a8,8,0,0,0,0,16h80a8,8,0,0,0,0-16Zm128-40c0,36.52-50.28,62.08-52.42,63.16a8,8,0,0,1-7.16,0C186.28,206.08,136,180.52,136,144a32,32,0,0,1,56-21.14A32,32,0,0,1,248,144Zm-16,0a16,16,0,0,0-32,0,8,8,0,0,1-16,0,16,16,0,0,0-32,0c0,20.18,26.21,39.14,40,46.93C205.79,183.15,232,164.19,232,144Z"
+                  /></svg></span
+              >One detail
+            </div>
+            <div>
+              <h2>A list you can make, and unmake</h2>
+              <p>Even deleting has a clear question and a clear answer.</p>
+            </div>
+          </div>
+          <ol class="fl" style="--n: 5">
+            <li>
+              <div class="no1"><i>1</i></div>
+              <span class="pf" data-z
+                ><img
+                  src="/site/img/jk3-w1.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="700"
+                  height="1515"
+                  alt="Give it a name. The button is pale until you type."
+              /></span>
+              <h4>Give it a name</h4>
+              <p>The button is pale until you type.</p>
+            </li>
+            <li>
+              <div class="no1"><i>2</i></div>
+              <span class="pf" data-z
+                ><img
+                  src="/site/img/jk3-w2.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="700"
+                  height="1515"
+                  alt="It’s ready. Now the button is on."
+              /></span>
+              <h4>It’s ready</h4>
+              <p>Now the button is on.</p>
+            </li>
+            <li>
+              <div class="no1"><i>3</i></div>
+              <span class="pf" data-z
+                ><img
+                  src="/site/img/jk3-w4.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="700"
+                  height="1515"
+                  alt="Your list. Every song with its price."
+              /></span>
+              <h4>Your list</h4>
+              <p>Every song with its price.</p>
+            </li>
+            <li>
+              <div class="no1"><i>4</i></div>
+              <span class="pf" data-z
+                ><img
+                  src="/site/img/jk3-d2.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="700"
+                  height="1515"
+                  alt="Delete, but ask first. Red means it’s gone for good."
+              /></span>
+              <h4>Delete, but ask first</h4>
+              <p>Red means it’s gone for good.</p>
+            </li>
+            <li>
+              <div class="no1"><i>5</i></div>
+              <span class="pf" data-z
+                ><img
+                  src="/site/img/jk3-d3.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="700"
+                  height="1515"
+                  alt="It says what happened. A short message at the bottom."
+              /></span>
+              <h4>It says what happened</h4>
+              <p>A short message at the bottom.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="s" id="results" data-n="Results">
+        <div class="w">
+          <div class="hd">
+            <div class="lb">
+              <span class="ic"
+                ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2" />
+                  <path
+                    d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"
+                  /></svg></span
+              >Results
+            </div>
+            <div><h2>From three tabs to one app</h2></div>
+          </div>
+          <div class="nu" style="--n: 3">
+            <div>
+              <b>1 app</b>
+              <p>to research, buy and follow a song</p>
+            </div>
+            <div>
+              <b>9</b>
+              <p>finance apps compared before I drew my own</p>
+            </div>
+            <div>
+              <b>2 sizes</b>
+              <p>phone and desktop, designed together</p>
+            </div>
+          </div>
+          <div class="sub">
+            <h3>What I learned</h3>
+            <ul class="le" style="--n: 3">
+              <li><b>Cutting is designing</b>The page got better each time I took something away.</li>
+              <li><b>Say the rule early</b>A $25 minimum is fine. A surprise is not.</li>
+              <li>
+                <b>Borrow the boring parts</b>The buy button is where everyone expects it. That leaves room to
+                be new where it matters.
+              </li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h3>Look and feel</h3>
+            <div class="ki">
+              <div>
+                <div class="aa" style="font-family: Hanken">Aa</div>
+                <p>Geist, in regular, medium and bold.</p>
+              </div>
+              <ul style="--n: 3">
+                <li style="--b: #3b82f6">Blue<br />What to tap</li>
+                <li style="--b: #eff4ff; --f: #1d4fbf">Light blue<br />What’s chosen</li>
+                <li style="--b: #09090b">Black<br />Numbers and text</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <a class="nx"></a>
+    <footer class="end">
+      <div class="w">
+        <h2>Want to talk about this one?</h2>
+        <div class="a">
+          <a class="btn" href="mailto:senhuang.cai9h@gmail.com">senhuang.cai9h@gmail.com</a
+          ><button class="btn l" data-copy>Copy email</button><a class="btn l" href="./#work">All projects</a>
+        </div>
+      </div>
+    </footer>
+
+    
+    
+  </body>
+</html>
