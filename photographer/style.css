@@ -1431,6 +1431,31 @@ dialog {
     gap: 54px 28px;
   }
 }
+.mo .cp {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55em;
+  translate: -50% 0;
+  rotate: var(--c);
+  z-index: 2;
+  font-size: clamp(15px, 1.55cqw, 21px);
+  padding: 0.32em 0.85em 0.28em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mi > .pn .cp {
+  left: 1.6cqw;
+  translate: none;
+  bottom: -0.7em;
+  font-size: clamp(20px, 2.5cqw, 34px);
+}
+.ac .sdq {
+  gap: 2.3cqw;
+}
+.ac .pc {
+  bottom: auto;
+  top: 2.2cqw;
+}
 @media (max-width: 899px) {
   body {
     font-size: 18px;
@@ -1597,6 +1622,30 @@ dialog {
   }
   .all {
     margin-top: 24px;
+  }
+  .ac .sdq {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 9px;
+    margin-top: 26px;
+  }
+  .ac .sdq .fr.h5 {
+    display: block;
+  }
+  .mo .cp {
+    font-size: 12.5px;
+    padding: 0.36em 0.7em 0.3em;
+  }
+  .mi > .pn .cp {
+    font-size: 23px;
+    left: 14px;
+  }
+  .ac + .all {
+    margin-top: 34px;
+  }
+  .ac .pc {
+    bottom: auto;
+    top: 20px;
   }
   .hs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
