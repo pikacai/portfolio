@@ -21,19 +21,23 @@
     
     
     
-    <script type="module" crossorigin src="/assets/jukebox-903aef7b.js"></script>
+    
+    <script type="module" crossorigin src="/assets/jukebox-d892e00c.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-3cfb730f.js">
-    <link rel="modulepreload" crossorigin href="/assets/sound-249e3c4f.js">
-    <link rel="modulepreload" crossorigin href="/assets/images-2aba6cb9.js">
-    <link rel="modulepreload" crossorigin href="/assets/projects-453e45ec.js">
-    <link rel="modulepreload" crossorigin href="/assets/case-9c0a3f91.js">
+    <link rel="modulepreload" crossorigin href="/assets/sound-9ab6c854.js">
+    <link rel="modulepreload" crossorigin href="/assets/images-7a122378.js">
+    <link rel="modulepreload" crossorigin href="/assets/fx-37fe375e.js">
+    <link rel="modulepreload" crossorigin href="/assets/stars-215f91cf.js">
+    <link rel="modulepreload" crossorigin href="/assets/case-9207a483.js">
     <link rel="modulepreload" crossorigin href="/assets/analytics-4114ff60.js">
     <link rel="stylesheet" href="/assets/sound-1b1f88c9.css">
-    <link rel="stylesheet" href="/assets/case-29213425.css">
+    <link rel="stylesheet" href="/assets/fx-5075f8ac.css">
+    <link rel="stylesheet" href="/assets/case-d6aea65b.css">
     <link rel="stylesheet" href="/assets/jukebox-4928cbf3.css">
   </head>
   <body data-case="jk">
-    <header class="st">
+    <header class="st lit pre" style="--a: #040714; --b: #10328f; --g: #4f9bff">
+      <div class="fx-bg" aria-hidden="true"><canvas></canvas></div>
       <div class="w">
         <nav class="nav"><a class="br" href="./"
   ><svg viewBox="0 0 36 36" aria-hidden="true">
@@ -71,71 +75,9 @@
               <p><b>2 sizes</b><span>phone and desktop</span></p>
             </div>
           </div>
-          <div class="stw">
-            <div class="stage">
-              <figure>
-                <span class="pf"
-                  ><img
-                    src="/site/img/jk3-song.webp"
-                    loading="lazy"
-                    decoding="async"
-                    width="700"
-                    height="1515"
-                    alt="A song, with its numbers. How often it plays, what it earns, and one button to buy."
-                /></span>
-                <figcaption>
-                  <b>A song, with its numbers</b>How often it plays, what it earns, and one button to buy.
-                </figcaption>
-              </figure>
-              <figure>
-                <span class="pf"
-                  ><img
-                    src="/site/img/jk3-buy.webp"
-                    loading="lazy"
-                    decoding="async"
-                    width="700"
-                    height="1515"
-                    alt="Pick an amount. It tells you how many shares that is."
-                /></span>
-                <figcaption><b>Pick an amount</b>It tells you how many shares that is.</figcaption>
-              </figure>
-              <figure>
-                <span class="pf"
-                  ><img
-                    src="/site/img/jk3-w4.webp"
-                    loading="lazy"
-                    decoding="async"
-                    width="700"
-                    height="1515"
-                    alt="Watch a few songs. Your own lists, with the price of each."
-                /></span>
-                <figcaption><b>Watch a few songs</b>Your own lists, with the price of each.</figcaption>
-              </figure>
-              <figure>
-                <span class="pf"
-                  ><img
-                    src="/site/img/jk3-earn.webp"
-                    loading="lazy"
-                    decoding="async"
-                    width="700"
-                    height="1515"
-                    alt="What’s coming. What each song could pay you next."
-                /></span>
-                <figcaption><b>What’s coming</b>What each song could pay you next.</figcaption>
-              </figure>
-              <figure>
-                <span class="pf"
-                  ><img
-                    src="/site/img/jk3-disc.webp"
-                    loading="lazy"
-                    decoding="async"
-                    width="700"
-                    height="1515"
-                    alt="Find a song. New songs and big movers."
-                /></span>
-                <figcaption><b>Find a song</b>New songs and big movers.</figcaption>
-              </figure>
-            </div>
+          <div class="hsc">
+            <div class="sc"></div>
+            <button class="act" data-q><i></i><span></span></button>
           </div>
         </div>
       </div>
@@ -851,6 +793,196 @@
               </ol>
             </div>
           </div>
+          <div class="sub">
+            <h3>Every final screen</h3>
+            <p>They move by themselves. Point at them to stop, and click one to look closer.</p>
+          </div>
+          <div class="wal">
+            <div class="wr" style="--n: 11">
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-disc.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Discover"
+                /></span>
+                <figcaption>Discover</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-song.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A song"
+                /></span>
+                <figcaption>A song</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-buy.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Buy a share"
+                /></span>
+                <figcaption>Buy a share</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-earn.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Upcoming earnings"
+                /></span>
+                <figcaption>Upcoming earnings</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-w1.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A new watchlist"
+                /></span>
+                <figcaption>A new watchlist</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-w2.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Give it a name"
+                /></span>
+                <figcaption>Give it a name</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-w3.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Pick your lists"
+                /></span>
+                <figcaption>Pick your lists</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-w4.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="A watchlist"
+                /></span>
+                <figcaption>A watchlist</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-d1.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="List options"
+                /></span>
+                <figcaption>List options</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-d2.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="Ask before deleting"
+                /></span>
+                <figcaption>Ask before deleting</figcaption>
+              </figure>
+              <figure class="">
+                <span class="pf" data-z
+                  ><img
+                    src="/site/img/jk3-d3.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="700"
+                    height="1515"
+                    alt="It says what happened"
+                /></span>
+                <figcaption>It says what happened</figcaption>
+              </figure>
+            </div>
+            <div class="wr" style="--n: 4">
+              <figure class="wd2">
+                <span class="bf" data-z
+                  ><img
+                    src="/site/img/jk3-discw.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="1100"
+                    alt="Discover, on a computer"
+                /></span>
+                <figcaption>Discover, on a computer</figcaption>
+              </figure>
+              <figure class="wd2">
+                <span class="bf" data-z
+                  ><img
+                    src="/site/img/jk3-wlw.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="1100"
+                    alt="A watchlist, on a computer"
+                /></span>
+                <figcaption>A watchlist, on a computer</figcaption>
+              </figure>
+              <figure class="wd2">
+                <span class="bf" data-z
+                  ><img
+                    src="/site/img/jk3-offerw.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="1100"
+                    alt="All songs"
+                /></span>
+                <figcaption>All songs</figcaption>
+              </figure>
+              <figure class="wd2">
+                <span class="bf" data-z
+                  ><img
+                    src="/site/img/jk3-port.webp"
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="1788"
+                    alt="Portfolio"
+                /></span>
+                <figcaption>Portfolio</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
       <section class="s t" id="watch" data-n="Watchlists">
@@ -985,6 +1117,56 @@
                 be new where it matters.
               </li>
             </ul>
+          </div>
+          <div class="sub">
+            <h3>What I’d do next</h3>
+            <div class="in" style="--n: 3">
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"
+                    /></svg
+                ></span>
+                <h4>Say the risk out loud</h4>
+                <p>A share can lose value. I’d put that in one clear line, before the buy button.</p>
+              </div>
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M208,192H48a8,8,0,0,1-6.88-12C47.71,168.6,56,147.81,56,112a72,72,0,0,1,144,0c0,35.82,8.3,56.6,14.9,68A8,8,0,0,1,208,192Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z"
+                    /></svg
+                ></span>
+                <h4>Tell me when a song takes off</h4>
+                <p>A message when plays jump, so nobody has to keep checking.</p>
+              </div>
+              <div>
+                <span class="ic"
+                  ><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z"
+                      opacity="0.2"
+                    />
+                    <path
+                      d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"
+                    /></svg
+                ></span>
+                <h4>Test with music fans</h4>
+                <p>
+                  Sarah knows finance. I’d watch people who love songs and have never bought a share of
+                  anything.
+                </p>
+              </div>
+            </div>
           </div>
           <div class="sub">
             <h3>Look and feel</h3>
