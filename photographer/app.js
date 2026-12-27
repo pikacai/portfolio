@@ -562,6 +562,8 @@ const info = (f) => {
     i = s.p.findIndex((p) => p[0] === n);
   return { s, i, id: e, a: s.p[i][1], t: s.p[i][2] };
 };
+/* site/count.js listens to this, for the numbers on pikacai.com/result */
+const tell = (t, d) => dispatchEvent(new CustomEvent(t, { detail: d }));
 const layer = () => (vw.open ? vw : al.open ? al : document.body);
 let sT;
 const say = (t) => {
@@ -756,6 +758,7 @@ function circle(f) {
   store('pika-photos', JSON.stringify(CIR));
   paint();
   on ? snd.pencil() : snd.rub();
+  if (on) tell('pika-photo', f + ' circled');
   say(on ? 'Circled. It goes with your ticket.' : 'Circle removed');
 }
 function bookRing() {
@@ -1041,6 +1044,7 @@ function open(list, n, el) {
   lens.draw();
   snd.shutter();
   at(n, el);
+  tell('pika-photo', VL[VN]);
 }
 function at(n, el) {
   const N = VL.length;
@@ -1098,14 +1102,18 @@ function at(n, el) {
 const step = (d) => {
     snd.wind();
     at(VN + d);
+    tell('pika-photo', VL[VN] + ' next');
   },
   lock = () => (document.documentElement.style.overflow = vw.open || al.open ? 'hidden' : ''),
-  hideV = () => {
+  tidyV = () => {
     document.body.append($('#lp0'), $('#say'));
     lens.hide();
-    vw.close();
     lens.draw();
     lock();
+  },
+  hideV = () => {
+    vw.close();
+    tidyV();
   },
   closeV = () => {
     if (history.state && history.state.v) history.back();
@@ -1123,6 +1131,8 @@ vw.addEventListener('cancel', (e) => {
   e.preventDefault();
   closeV();
 });
+/* a browser can also close it by itself, on a second Esc for example */
+vw.addEventListener('close', tidyV);
 vw.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
@@ -1226,6 +1236,7 @@ function drawA() {
 }
 function showA(id) {
   AI = id;
+  tell('pika-album', id);
   const s = S[id],
     g = Object.keys(S).filter((k) => S[k].k === 'grads'),
     n = s.k === 'grads' ? g[(g.indexOf(id) + 1) % g.length] : '';
@@ -1248,11 +1259,15 @@ function openA(id) {
     history[was ? 'replaceState' : 'pushState']({ a: id }, '', S[id].k === 'grads' ? '#' + id : '');
   } catch (e) {}
 }
-const hideA = () => {
+const tidyA = () => {
+    tell('pika-album', '');
     document.body.append($('#say'));
-    al.close();
     lock();
     paint();
+  },
+  hideA = () => {
+    al.close();
+    tidyA();
   },
   closeA = () => {
     if (history.state && history.state.a) history.back();
@@ -1267,6 +1282,7 @@ al.addEventListener('cancel', (e) => {
   e.preventDefault();
   closeA();
 });
+al.addEventListener('close', tidyA);
 al.addEventListener('click', (e) => {
   const t = e.target;
   if (t.closest('[data-x]')) closeA();

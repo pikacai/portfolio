@@ -8,10 +8,10 @@
     <link rel="icon" href="/apple.png" />
     
     
-    <script type="module" crossorigin src="/assets/result-87e38fa6.js"></script>
+    <script type="module" crossorigin src="/assets/result-1bd9a22f.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-3cfb730f.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-101896b7.js">
-    <link rel="stylesheet" href="/assets/result-c2638c7c.css">
+    <link rel="stylesheet" href="/assets/result-be01849a.css">
     <link rel="stylesheet" href="/assets/site-1b1f88c9.css">
   </head>
   <body>
@@ -33,15 +33,32 @@
           >Pika Cai</a
         >
       </nav>
-      <p class="demo" hidden>
-        <b>Example numbers.</b> This page isn’t connected yet, so nothing here is real. It shows what you’ll
-        see.
-      </p>
+      <section class="setup" id="setup" aria-labelledby="su" hidden>
+        <div>
+          <h2 id="su">These are example numbers</h2>
+          <p>Do this once, and your real visitors show up here.</p>
+          <button class="btn" id="copy" type="button">Copy the script</button>
+        </div>
+        <ol>
+          <li>
+            Open your Google Sheet in your own browser. In its menu, choose <b>Extensions</b>, then
+            <b>Apps Script</b>.
+          </li>
+          <li>Delete the lines that are there and paste the script. Press the disk to save.</li>
+          <li>Press <b>Deploy</b>, then <b>New deployment</b>. Press the gear and choose <b>Web app</b>.</li>
+          <li>
+            Set “Execute as” to <b>Me</b> and “Who has access” to <b>Anyone</b>. Press <b>Deploy</b> and allow
+            it. The script can only open this one sheet.
+          </li>
+          <li>Copy the <b>Web app URL</b>. The website needs that address.</li>
+        </ol>
+      </section>
       <header class="top">
         <div>
           <h1>Results</h1>
           <p class="note">
-            <span id="fresh" role="status">Loading…</span> <button class="link" id="again">Refresh</button>
+            <span id="fresh" role="status">Loading…</span>
+            <button class="link" id="again" type="button">Refresh</button>
           </p>
         </div>
         <fieldset class="range">
@@ -52,13 +69,29 @@
           ><label><input type="radio" name="r" value="90" /><span>90 days</span></label>
         </fieldset>
       </header>
-      <main id="out" aria-busy="true"></main>
+      <div class="tabs" role="tablist" aria-label="Part of the site">
+        <button role="tab" type="button" id="tab-work" aria-controls="out">Portfolio</button
+        ><button role="tab" type="button" id="tab-photo" aria-controls="out">Photographer</button>
+      </div>
+      <main><div id="out" role="tabpanel" aria-busy="true"></div></main>
       <footer class="foot">
-        <p>Your own visits don’t count on any phone or computer where you’ve opened this page.</p>
-        <p>
-          Sending your link to a company? Add their name, like <b>pikacai.com/?from=spotify</b>. Then it shows
-          up under “Where they come from”.
-        </p>
+        <h2>How it counts</h2>
+        <ul>
+          <li>
+            Every browser gets a random number. That’s how the page knows that somebody came back. It never
+            knows who it is, so the animal names are made up.
+          </li>
+          <li>
+            One person with a phone and a laptop counts as two. Safari forgets the number after a week, so
+            somebody who comes back later can look new.
+          </li>
+          <li>Your own visits don’t count on any phone or computer where you’ve opened this page.</li>
+          <li>
+            Sending your link to a company? Add their name, like <b>pikacai.com/?from=spotify</b>. Then you
+            see when they open it.
+          </li>
+          <li>To put a password on this page, type one into the tab <b>Settings</b> of your sheet.</li>
+        </ul>
       </footer>
     </div>
     <script src="/site/count.js"></script>
