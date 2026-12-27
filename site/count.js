@@ -178,7 +178,7 @@ window.PIKA_STORE = '';
 
   /* ---------- this page ---------- */
   const path = file(location.href),
-    known = { '': 'home', index: 'home', about: 'about', resume: 'resume', photographer: 'photographer' };
+    known = { '': 'home', index: 'home', about: 'about', photographer: 'photographer' };
   const page =
     path === 'arc' && document.title === 'ARC, locked'
       ? 'arc-locked'

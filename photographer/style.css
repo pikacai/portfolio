@@ -511,6 +511,12 @@ h2 {
   white-space: nowrap;
 }
 /* one big print and a few smaller ones. Everything scales with the block, so both sides stay the same height */
+.tk2 {
+  display: table;
+  font-size: clamp(23px, 2.2vw, 33px);
+  rotate: -1deg;
+  margin: 64px 0 26px;
+}
 .mo {
   display: flex;
   container-type: inline-size;
@@ -1588,6 +1594,10 @@ dialog {
   .eh p b {
     display: block;
   }
+  .tk2 {
+    font-size: 24px;
+    margin: 44px 0 22px;
+  }
   .mi,
   .fl .mi {
     display: block;
@@ -1614,6 +1624,9 @@ dialog {
   }
   .sdq .fr.h5 {
     display: none;
+  }
+  .vt .sdq .fr {
+    flex: 0 0 calc(50% - 4px);
   }
   .pc {
     right: 18px;
